@@ -53,6 +53,8 @@
   .kpi .val{font-size:29px;font-weight:700;line-height:1.1;letter-spacing:-.5px}
   .kpi .val small{font-size:14px;font-weight:600;color:var(--muted);margin-inline-start:2px}
   .kpi .foot{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .kbar{height:5px;border-radius:99px;background:#ece7db;margin-top:9px;overflow:hidden}
+  .kbar i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .25s ease}
   /* filters */
   .filters{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px}
   .fgroup{display:flex;flex-direction:column;gap:5px}
@@ -98,7 +100,7 @@
   }
   .pin:hover{transform:translate(-50%,-50%) scale(1.24);z-index:30}
   .pin.sel{box-shadow:0 0 0 3px var(--gold),0 3px 10px rgba(0,0,0,.35);z-index:31}
-  .pin.dim{opacity:.38}
+  .pin.dim{opacity:.5}
   .pin .tip{
     position:absolute;bottom:calc(100% + 7px);right:50%;transform:translateX(50%);
     background:rgba(12,36,56,.94);color:#fff;font-size:11px;font-weight:600;white-space:nowrap;
@@ -192,7 +194,7 @@
     <div class="card kpi k-done"><div class="lab">منفذ</div><div class="val" id="kDone">0</div><div class="foot" id="kDonePct">0% من الأعمال</div></div>
     <div class="card kpi k-doing"><div class="lab">جاري</div><div class="val" id="kDoing">0</div><div class="foot">تحت التنفيذ حالياً</div></div>
     <div class="card kpi k-late"><div class="lab">متأخر</div><div class="val" id="kLate">0</div><div class="foot">تجاوز تاريخ الانتهاء المخطط</div></div>
-    <div class="card kpi k-prog"><div class="lab">نسبة الإنجاز العامة</div><div class="val" id="kProg">0<small>%</small></div><div class="foot" id="kProgFoot">من إجمالي الأعمال المفلترة</div></div>
+    <div class="card kpi k-prog"><div class="lab">نسبة الإنجاز العامة</div><div class="val" id="kProg">0<small>%</small></div><div class="kbar"><i id="kBar" style="width:0%"></i></div><div class="foot" id="kProgFoot">من إجمالي الأعمال المفلترة</div></div>
   </section>
 
   <section class="card filters">
@@ -361,6 +363,7 @@ function render(){
   document.getElementById("kDoing").textContent = s.doing;
   document.getElementById("kLate").textContent = s.late;
   document.getElementById("kProg").innerHTML = s.avg + "<small>%</small>";
+  document.getElementById("kBar").style.width = s.avg + "%";
 
   // per-area stats
   const byArea = {};
@@ -414,7 +417,9 @@ function render(){
     title.textContent = a.id + " - " + a.name;
     list = filtered.filter(w=>w.area === a.id).sort((x,y)=> statusOrder(x) - statusOrder(y) || (x.end < y.end ? -1 : 1));
   }
-  statsEl.innerHTML =
+  const catPill = state.area === "all" ? "" :
+    '<span class="pill" style="background:#f0ead9;border-color:#e0d3b3">' + AREAS.find(x=>x.id===Number(state.area)).cat + '</span>';
+  statsEl.innerHTML = catPill +
     '<span class="pill">الأعمال <b>' + list.length + '</b></span>' +
     '<span class="pill">منفذ <b>' + list.filter(w=>w.status==="منفذ").length + '</b></span>' +
     '<span class="pill">جاري <b>' + list.filter(w=>w.status==="جاري").length + '</b></span>' +
