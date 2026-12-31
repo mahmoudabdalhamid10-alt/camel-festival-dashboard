@@ -116,7 +116,6 @@
     <div class="row">
       <span class="pill" id="heroType">—</span>
       <span class="tag" id="heroStatus">—</span>
-      <span class="pill" id="heroNo">—</span>
       <span class="pill">المقاول: <span class="await">بانتظار بيانات العميل</span></span>
     </div>
   </section>
@@ -269,7 +268,6 @@ if (!row){
   document.getElementById("heroName").textContent = "اختر مشروعاً من فهرس المشاريع";
   document.getElementById("heroType").textContent = "—";
   document.getElementById("heroStatus").textContent = "—";
-  document.getElementById("heroNo").textContent = "—";
   document.getElementById("crumbName").textContent = "لوحة المشروع";
 } else {
   document.title = "لوحة مشروع " + row.no + " — " + row.name;
@@ -280,7 +278,6 @@ if (!row){
   const st = document.getElementById("heroStatus");
   st.textContent = LABEL[row.status];
   st.className = "tag " + CLS[row.status];
-  document.getElementById("heroNo").textContent = "من نوع: " + row.type;
   document.getElementById("fName").textContent = row.name;
   document.getElementById("fType").textContent = row.type;
   document.getElementById("fStatus").textContent = LABEL[row.status];
