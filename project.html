@@ -126,7 +126,7 @@
     <div class="row">
       <span class="pill" id="heroType">—</span>
       <span class="tag" id="heroStatus">—</span>
-      <span class="pill">المقاول: <span class="await">بانتظار بيانات العميل</span></span>
+      <span class="pill" id="heroContractor">المقاول: <span class="await">بانتظار بيانات العميل</span></span>
     </div>
   </section>
 
@@ -164,7 +164,7 @@
         <div class="f"><span class="k">نوع المشروع</span><span class="v" id="fType">—</span></div>
         <div class="f"><span class="k">حالة الكراسة</span><span class="v" id="fStatus">—</span></div>
         <div class="f"><span class="k">رقم المشروع في الفهرس</span><span class="v" id="fNo">—</span></div>
-        <div class="f"><span class="k">المقاول / المنفّذ</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">المقاول / المنفّذ</span><span class="v" id="fContractor"><span class="await">بانتظار بيانات العميل</span></span></div>
         <div class="f"><span class="k">رقم المنطقة أو العنصر على المخطط</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
         <div class="f"><span class="k">مدة المشروع وتواريخه</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
       </div>
@@ -374,8 +374,11 @@ function renderSheet(){
       'قيمة العقد والتكلفة الفعلية والمنصرف لم تصل بعد.' +
     '</div>';
 
+  const contractor = 'الشعاع للخيام';
+  document.getElementById('fContractor').textContent = contractor;
+  document.getElementById('heroContractor').innerHTML = 'المقاول: <b>' + contractor + '</b>';
+
   document.getElementById('needList').innerHTML =
-    '<li><b>اسم المقاول / المنفّذ</b> للمشروع.</li>' +
     '<li><b>قيمة العقد والمنصرف الفعلي</b>: وصلت بنود النموذج وإجمالياته، ولم تصل قيمة العقد ولا ما صُرف فعلاً.</li>' +
     '<li><b>أرقام النسخة السابقة</b>: إجمالي تكلفة هذا المشروع في النسخة السابقة، لحساب الفرق المالي.</li>';
 }
