@@ -169,7 +169,6 @@
         <div class="f"><span class="k">رقم المشروع في الفهرس</span><span class="v" id="fNo">—</span></div>
         <div class="f"><span class="k">المقاول / المنفّذ</span><span class="v" id="fContractor"><span class="await">بانتظار بيانات العميل</span></span></div>
         <div class="f"><span class="k">رقم المنطقة أو العنصر على المخطط</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
-        <div class="f"><span class="k">مدة المشروع وتواريخه</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
       </div>
       <div class="note" style="margin-top:12px">
         <b>ملاحظة:</b> عمود «حالة الكراسة» يعبّر عن حالة إعداد الكراسة فقط، وليس عن نسبة الإنجاز التنفيذي.
@@ -190,23 +189,16 @@
 
   <section class="card sec">
     <h2>المقارنة مع النسخة السابقة من المهرجان</h2>
-    <p class="hint">إجمالي النسخة السابقة مقابل إجمالي هذه النسخة، والفرق بينهما — وخصوصاً الفرق المالي.</p>
-    <table class="cmp">
-      <thead>
-        <tr>
-          <th>البند</th>
-          <th style="width:22%">النسخة السابقة</th>
-          <th style="width:22%">هذه النسخة</th>
-          <th style="width:22%">الفرق</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>إجمالي تكلفة المشروع</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
-        <tr><td>عدد البنود / الكميات</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
-        <tr><td>نسبة الفرق المالي</td><td class="c" colspan="2" style="text-align:center">—</td><td class="c">—</td></tr>
-      </tbody>
-    </table>
-    <div class="chartbox">الرسم البياني للمقارنة يُبنى بعد وصول أرقام النسختين من العميل — لم تُفترض أي أرقام.</div>
+    <p class="hint">مقارنة واحدة على مستوى الحزمة: إجمالي النسخة السابقة مقابل إجمالي هذه النسخة، والفرق بالقيمة والنسبة.</p>
+    <div class="cards" id="cmpCards">
+      <div class="card cost"><div class="lab">إجمالي هذه النسخة (قبل الضريبة)</div><div class="val" id="cmpThis">—</div><span class="await" id="cmpThisNote">بانتظار بيانات العميل</span></div>
+      <div class="card cost"><div class="lab">إجمالي النسخة السابقة</div><div class="val">—</div><span class="await">بانتظار بيانات العميل</span></div>
+      <div class="card cost"><div class="lab">الفرق بالقيمة</div><div class="val">—</div><span class="await">يُحسب بعد وصول رقم النسخة السابقة</span></div>
+      <div class="card cost"><div class="lab">الفرق بالنسبة</div><div class="val">—</div><span class="await">يُحسب بعد وصول رقم النسخة السابقة</span></div>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>ملاحظة:</b> لم تُفترض أي أرقام للنسخة السابقة. المقارنة تُعرض على مستوى الحزمة كاملة، لا لكل بند.
+    </div>
   </section>
 
   <div class="note">
@@ -379,6 +371,9 @@ function renderSheet(){
       ' ر.س شاملاً الضريبة — أرقام العميل من نموذجه، وليست قيمة عقد ولا منصرفاً فعلياً. ' +
       'قيمة العقد والتكلفة الفعلية والمنصرف لم تصل بعد.' +
     '</div>';
+
+  const ct = document.getElementById('cmpThis');
+  if (ct){ ct.textContent = fmt(SHEET4.totals.before); document.getElementById('cmpThisNote').textContent = 'من نموذج العميل — قبل الضريبة'; }
 
   const contractor = 'الشعاع للخيام';
   document.getElementById('fContractor').textContent = contractor;
