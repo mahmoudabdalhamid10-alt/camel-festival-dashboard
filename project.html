@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة مشروع — مهرجان الملك عبدالعزيز للإبل</title>
+<style>
+  :root{
+    --ink:#12202e; --muted:#65727f; --paper:#f4f1ea; --card:#ffffff;
+    --line:#e5ded1; --navy:#0c2438; --navy2:#16405c; --gold:#c9a227;
+    --green:#1f7a4d; --amber:#cf8a09; --red:#bf3b2c; --grey:#9aa3ab;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI","Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:14px; line-height:1.55;
+  }
+  h1,h2,h3{margin:0;font-weight:700}
+  a{color:inherit}
+  .top{
+    background:linear-gradient(120deg,#0b2133 0%,#143a54 60%,#1b4a67 100%);
+    color:#fff; padding:16px 26px 18px; border-bottom:3px solid var(--gold);
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px}
+  .mark{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(201,162,39,.55); display:grid;place-items:center; flex:0 0 auto}
+  .mark svg{width:26px;height:26px;display:block}
+  .top h1{font-size:20px;letter-spacing:.2px}
+  .top .sub{margin:2px 0 0;font-size:12.5px;color:#b9c9d6}
+  .top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .badge{font-size:11.5px;padding:5px 11px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e8eef3}
+  .badge.gold{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.6);color:#f0d98a}
+  .badge.nav:hover{background:rgba(255,255,255,.2)}
+  .wrap{max-width:1420px;margin:0 auto;padding:18px 18px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 1px 2px rgba(18,32,46,.04), 0 8px 24px -18px rgba(18,32,46,.35)}
+  .crumb{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .crumb a{text-decoration:none;color:var(--navy2)}
+  .hero{padding:18px 20px 16px;margin-bottom:14px;border-right:5px solid var(--gold)}
+  .hero .k{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .hero h1{font-size:22px;line-height:1.45}
+  .hero .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .pill{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#faf7f0;color:#3f4d59}
+  .tag{display:inline-block;font-size:12px;padding:4px 11px;border-radius:999px;font-weight:600}
+  .tag.yes{background:#e7f3ec;color:#15643d;border:1px solid #bfe0cd}
+  .tag.no{background:#fbeae7;color:#a83224;border:1px solid #f0c9c2}
+  .tag.ext{background:#e7f0f8;color:#1e5a86;border:1px solid #c2d8ea}
+  .grid{display:grid;grid-template-columns:1.45fr .85fr;gap:14px;margin-bottom:14px}
+  @media (max-width:1050px){.grid{grid-template-columns:1fr}}
+  .sec{padding:14px 16px 16px}
+  .sec h2{font-size:15px;margin-bottom:2px}
+  .sec .hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .fields{display:grid;grid-template-columns:1fr;gap:8px}
+  .f{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid #f1ece1;font-size:13px}
+  .f:last-child{border-bottom:0}
+  .f .k{color:var(--muted);flex:0 0 auto}
+  .f .v{font-weight:600;text-align:left}
+  .await{display:inline-block;border:1px dashed #d9cfb4;background:#fdfbf3;color:#8a7a4f;
+    border-radius:8px;padding:3px 10px;font-size:11.8px;font-weight:600}
+  .awaitbig{border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:26px 18px;text-align:center}
+  .awaitbig .t{font-size:13.5px;color:#7d6d43;font-weight:700;margin-bottom:4px}
+  .awaitbig .s{font-size:12px;color:#9a8a5f}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #efeade;vertical-align:middle}
+  thead th{background:#faf7f0;font-size:12px;color:#5d6a76;font-weight:700;border-bottom:1px solid var(--line)}
+  .costs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.costs{grid-template-columns:1fr}}
+  .cost{padding:14px 16px;border-right:4px solid var(--grey)}
+  .cost .lab{font-size:12px;color:var(--muted)}
+  .cost .val{font-size:26px;font-weight:700;color:#9aa3ab;margin:4px 0 6px}
+  .cmp td.c{font-variant-numeric:tabular-nums}
+  .chartbox{margin-top:12px;border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:22px;text-align:center;color:#8a7a4f;font-size:12.5px}
+  .need{margin:0;padding-inline-start:18px;font-size:12.5px;color:#4f5c68;line-height:1.9}
+  .need b{color:#22303d}
+  .note{margin-top:14px;padding:12px 16px;font-size:12.2px;color:#5d6a76;background:#fffdf8;
+    border:1px dashed #ded4bd;border-radius:12px;line-height:1.7}
+  .note b{color:#4a5058}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .pager a{text-decoration:none;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#33414d}
+  .pager a:hover{border-color:#c9c1ae}
+  .pager a.dis{opacity:.4;pointer-events:none}
+  .foot{margin-top:16px;font-size:11.8px;color:#7b8792;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/>
+      </svg>
+    </div>
+    <div>
+      <h1>لوحة المشروع</h1>
+      <p class="sub">مهرجان الملك عبدالعزيز للإبل · لوحة مستقلة لكل مشروع من جدول المشاريع</p>
+    </div>
+  </div>
+  <div class="top-badges">
+    <span class="badge gold">بيانات فعلية — مع أقسام بانتظار العميل</span>
+    <a class="badge nav" href="./projects.html">فهرس المشاريع</a>
+    <a class="badge nav" href="./index.html">عرض المخطط (بيانات عينة)</a>
+  </div>
+</header>
+
+<div class="wrap" id="page">
+  <p class="crumb"><a href="./projects.html">فهرس المشاريع</a> / <span id="crumbName">لوحة المشروع</span></p>
+
+  <section class="card hero">
+    <div class="k" id="heroK">مشروع</div>
+    <h1 id="heroName">—</h1>
+    <div class="row">
+      <span class="pill" id="heroType">—</span>
+      <span class="tag" id="heroStatus">—</span>
+      <span class="pill" id="heroNo">—</span>
+      <span class="pill">المقاول: <span class="await">بانتظار بيانات العميل</span></span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card sec">
+      <h2>بنود المشروع وأحجامها وكمياتها</h2>
+      <p class="hint">قائمة بنود هذا المشروع مع وحدة القياس والكمية والحجم/المواصفات لكل بند.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th>البند</th>
+            <th style="width:90px">الوحدة</th>
+            <th style="width:100px">الكمية</th>
+            <th style="width:22%">الحجم / المواصفات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="5">
+            <div class="awaitbig">
+              <div class="t">بانتظار قائمة بنود المشروع من العميل</div>
+              <div class="s">لم تصل بنود هذا المشروع ولا أحجامها ولا كمياتها، ولم تُقدَّر أي أرقام.</div>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card sec">
+      <h2>بيانات المشروع</h2>
+      <p class="hint">ما ورد في جدول المشاريع، مع الحقول التي لم تصل بعد.</p>
+      <div class="fields">
+        <div class="f"><span class="k">اسم المشروع</span><span class="v" id="fName">—</span></div>
+        <div class="f"><span class="k">نوع المشروع</span><span class="v" id="fType">—</span></div>
+        <div class="f"><span class="k">حالة الكراسة</span><span class="v" id="fStatus">—</span></div>
+        <div class="f"><span class="k">رقم المشروع في الفهرس</span><span class="v" id="fNo">—</span></div>
+        <div class="f"><span class="k">المقاول / المنفّذ</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">رقم المنطقة أو العنصر على المخطط</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">مدة المشروع وتواريخه</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+      </div>
+      <div class="note" style="margin-top:12px">
+        <b>ملاحظة:</b> عمود «حالة الكراسة» يعبّر عن حالة إعداد الكراسة فقط، وليس عن نسبة الإنجاز التنفيذي.
+      </div>
+    </div>
+  </section>
+
+  <section class="card sec" style="margin-bottom:14px">
+    <h2>التكلفة</h2>
+    <p class="hint">قيمة العقد والتكلفة الفعلية والمنصرف لهذا المشروع.</p>
+    <div class="costs">
+      <div class="card cost"><div class="lab">قيمة العقد</div><div class="val">—</div><span class="await">بانتظار بيانات التكلفة</span></div>
+      <div class="card cost"><div class="lab">التكلفة الفعلية</div><div class="val">—</div><span class="await">بانتظار بيانات التكلفة</span></div>
+      <div class="card cost"><div class="lab">المنصرف حتى الآن</div><div class="val">—</div><span class="await">بانتظار بيانات التكلفة</span></div>
+    </div>
+  </section>
+
+  <section class="card sec">
+    <h2>المقارنة مع النسخة السابقة من المهرجان</h2>
+    <p class="hint">إجمالي النسخة السابقة مقابل إجمالي هذه النسخة، والفرق بينهما — وخصوصاً الفرق المالي.</p>
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th>البند</th>
+          <th style="width:22%">النسخة السابقة</th>
+          <th style="width:22%">هذه النسخة</th>
+          <th style="width:22%">الفرق</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>إجمالي تكلفة المشروع</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>عدد البنود / الكميات</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>نسبة الفرق المالي</td><td class="c" colspan="2" style="text-align:center">—</td><td class="c">—</td></tr>
+      </tbody>
+    </table>
+    <div class="chartbox">الرسم البياني للمقارنة يُبنى بعد وصول أرقام النسختين من العميل — لم تُفترض أي أرقام.</div>
+  </section>
+
+  <div class="note">
+    <b>ما يحتاجه هذا المشروع من العميل لإكمال لوحته:</b>
+    <ol class="need">
+      <li><b>اسم المقاول / المنفّذ</b> للمشروع.</li>
+      <li><b>بنود المشروع</b> مع وحدة القياس والكمية والحجم أو المواصفات لكل بند.</li>
+      <li><b>التكلفة</b>: قيمة العقد، والتكلفة الفعلية أو المنصرف.</li>
+      <li><b>أرقام النسخة السابقة</b>: إجمالي تكلفة هذا البند/المشروع في النسخة السابقة، لحساب الفرق المالي.</li>
+    </ol>
+  </div>
+
+  <div class="pager">
+    <a id="prevLink" href="./projects.html">→ المشروع السابق</a>
+    <a href="./projects.html">فهرس المشاريع</a>
+    <a id="nextLink" href="./projects.html">المشروع التالي ←</a>
+  </div>
+
+  <div class="foot">
+    لوحة مشروع — مهرجان الملك عبدالعزيز للإبل · البيانات المعروضة من جدول المشاريع المستلم من العميل،
+    والأقسام الفارغة معلّمة صراحةً بأنها بانتظار بيانات العميل.
+  </div>
+</div>
+
+<script>
+const ROWS = [
+["صيانة ونظافة وتشغيل موقع مهرجان الملك عبدالعزيز للإبل وتهيئة الموقع العام والأعمال التجميلية","التشغيل والتجهيزات الأساسية","prepared",[0]],
+["استئجار المولدات وتشغيلها","التشغيل والتجهيزات الأساسية","prepared",[]],
+["تركيب وفك واستئجار بيوت الشعر","التشغيل والتجهيزات الأساسية","prepared",[]],
+["فك واستئجار الخيام الأوروبية","التشغيل والتجهيزات الأساسية","prepared",[]],
+["تركيب وصيانة الكاميرات الأمنية للموقع + الهجن","التشغيل والتجهيزات الأساسية","prepared",[0]],
+["توريد وتركيب دورات مياه (كونتنس) بنظام الإبحار","التشغيل والتجهيزات الأساسية","prepared",[0]],
+["المحروقات","الخدمات والمخرجات","extended",[]],
+["العمالة والأعلاف","الخدمات والمخرجات","prepared",[]],
+["أغنية المهرجان","الخدمات والمخرجات","notprepared",[]],
+["صيانة ونقل وتركيب وتشغيل الشاشات","الخدمات والمخرجات","prepared",[]],
+["الأوشحة والقلائد والبارق","الخدمات والمخرجات","notprepared",[0]],
+["تصميم وتنفيذ الكؤوس الملكية","الخدمات والمخرجات","notprepared",[]],
+["احتياجات مسابقة الطبع","المسابقات والمنصة","prepared",[0]],
+["إشراف ومتابعة سباق الهجن","المسابقات والمنصة","notprepared",[]],
+["الكوادر البشرية - استقطاب متعاونين","المسابقات والمنصة","prepared",[]],
+["تنفيذ وتوريد كؤوس مسابقات مهرجان الملك عبدالعزيز للإبل للفئات الفردية","المسابقات والمنصة","notprepared",[]],
+["تصميم وتنفيذ وتشغيل طرح العهود لمهرجان الملك عبدالعزيز","المسابقات والمنصة","prepared",[0]],
+["تصميم وتنفيذ وتشغيل منصة العرض النهائي للمالك في منطقة الريبات وتنفيذ وتشغيل المخيم الثقافي","المسابقات والمنصة","notprepared",[0]],
+["مستلزمات واحتياجات لجنة فحص العينات","الفحص والإعلام والأمن والإعاشة","notprepared",[]],
+["الإشراف العمليات المحاسبية لمهرجان الملك عبدالعزيز","الفحص والإعلام والأمن والإعاشة","notprepared",[0]],
+["النقل التلفزيوني","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["خدمات الإنتاج والنشر والتسويق","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["خدمات وأعمال تشغيل الحراسات الأمنية","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["إعاشة","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["مشروع توريد مواد نظافة وعناية وصيانة وخدمات لوجستية لمخيم المشرف العام","الخدمات المساندة","notprepared",[]],
+["تقديم خدمات الضيافة لمخيم المشرف العام على مهرجان الملك عبدالعزيز للإبل","الخدمات المساندة","notprepared",[]],
+["توريد الاحتياجات الفنية","الخدمات المساندة","extended",[]],
+["تقديم خدمات إعاشة لمخيم المشرف العام","الخدمات المساندة","notprepared",[]],
+["فك وتركيب مخيم المشرف العام لمهرجان الملك عبدالعزيز","الخدمات المساندة","notprepared",[]],
+["استئجار كرفان ملكي لمدة شهر","الخدمات المساندة","notprepared",[]],
+["صيانة السيارات الكلاسيكية المتواجدة في موقع مهرجان الملك عبدالعزيز للإبل","المخيم الثقافي وبنية الخدمات","prepared",[]],
+["نقل وفك وتركيب مخيم ضيوف مهرجان الملك عبدالعزيز للإبل","المخيم الثقافي وبنية الخدمات","notprepared",[]],
+["تنفيذ وتشغيل المخيم الثقافي","المخيم الثقافي وبنية الخدمات","prepared",[]]
+].map((r,i)=>({no:i+1,name:r[0],type:r[1],status:r[2],unsure:r[3]}));
+const TYPE_ORDER = [
+  "التشغيل والتجهيزات الأساسية","الخدمات والمخرجات","المسابقات والمنصة",
+  "الفحص والإعلام والأمن والإعاشة","الخدمات المساندة","المخيم الثقافي وبنية الخدمات"
+];
+const LABEL = { prepared:"تم إعداد الكراسة", notprepared:"لم يتم إعداد كراسة", extended:"تم تمديد المشروع" };
+const CLS = { prepared:"yes", notprepared:"no", extended:"ext" };
+
+const params = new URLSearchParams(location.search);
+const no = parseInt(params.get("p") || "0", 10);
+const row = ROWS.find(r => r.no === no);
+
+if (!row){
+  document.getElementById("heroK").textContent = "لم يتم تحديد مشروع";
+  document.getElementById("heroName").textContent = "اختر مشروعاً من فهرس المشاريع";
+  document.getElementById("heroType").textContent = "—";
+  document.getElementById("heroStatus").textContent = "—";
+  document.getElementById("heroNo").textContent = "—";
+  document.getElementById("crumbName").textContent = "لوحة المشروع";
+} else {
+  document.title = "لوحة مشروع " + row.no + " — " + row.name;
+  document.getElementById("crumbName").textContent = "لوحة مشروع " + row.no;
+  document.getElementById("heroK").textContent = "مشروع رقم " + row.no + " من " + ROWS.length + " في جدول المشاريع";
+  document.getElementById("heroName").textContent = row.name;
+  document.getElementById("heroType").textContent = "النوع: " + row.type;
+  const st = document.getElementById("heroStatus");
+  st.textContent = LABEL[row.status];
+  st.className = "tag " + CLS[row.status];
+  document.getElementById("heroNo").textContent = "من نوع: " + row.type;
+  document.getElementById("fName").textContent = row.name;
+  document.getElementById("fType").textContent = row.type;
+  document.getElementById("fStatus").textContent = LABEL[row.status];
+  document.getElementById("fNo").textContent = row.no + " من " + ROWS.length;
+  const prev = ROWS.find(r => r.no === row.no - 1);
+  const next = ROWS.find(r => r.no === row.no + 1);
+  const pl = document.getElementById("prevLink"), nl = document.getElementById("nextLink");
+  if (prev){ pl.href = "project.html?p=" + prev.no; pl.textContent = "→ المشروع السابق: " + prev.name.slice(0, 42); }
+  else { pl.classList.add("dis"); pl.textContent = "→ هذا أول مشروع"; }
+  if (next){ nl.href = "project.html?p=" + next.no; nl.textContent = "المشروع التالي: " + next.name.slice(0, 42) + " ←"; }
+  else { nl.classList.add("dis"); nl.textContent = "هذا آخر مشروع ←"; }
+}
+</script>
+</body>
+</html>
