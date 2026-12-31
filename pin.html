@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0c2438">
+<title>إضافة مواقع المشاريع — مهرجان الملك عبدالعزيز للإبل</title>
+<style>
+  :root{
+    --ink:#12202e; --muted:#65727f; --paper:#f4f1ea; --card:#ffffff;
+    --line:#e5ded1; --navy:#0c2438; --navy2:#16405c; --gold:#c9a227;
+    --green:#1f7a4d; --amber:#cf8a09; --red:#bf3b2c; --grey:#9aa3ab;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Segoe UI","Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.55}
+  h1,h2,h3{margin:0;font-weight:700}
+  a{color:inherit}
+  .top{background:linear-gradient(120deg,#0b2133 0%,#143a54 60%,#1b4a67 100%);color:#fff;padding:14px 22px 16px;
+    border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.55);display:grid;place-items:center;flex:0 0 auto}
+  .mark svg{width:24px;height:24px;display:block}
+  .top h1{font-size:19px}
+  .top .sub{margin:2px 0 0;font-size:12px;color:#b9c9d6}
+  .top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .badge{font-size:11.5px;padding:5px 11px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e8eef3}
+  .badge.gold{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.6);color:#f0d98a}
+  .badge.nav:hover{background:rgba(255,255,255,.2)}
+  .badge.on{background:#fff;color:#0c2438;border-color:#fff;font-weight:600}
+  .wrap{max-width:1560px;margin:0 auto;padding:14px 14px 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(18,32,46,.04),0 8px 24px -18px rgba(18,32,46,.35)}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;margin-bottom:10px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fbfaf7}
+  .seg button{font:inherit;font-size:12.5px;padding:6px 13px;border:0;background:transparent;cursor:pointer;color:#42505d}
+  .seg button.on{background:var(--navy);color:#fff}
+  .zbtn{width:33px;height:33px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1;color:#33414d}
+  .zbtn:hover{border-color:#c9c1ae}
+  .count{font-size:12.5px;color:var(--muted);margin-inline-start:auto;display:flex;gap:12px;align-items:center}
+  .count b{color:var(--ink)}
+  .layout{display:grid;grid-template-columns:1fr 352px;gap:12px;align-items:start}
+  @media (max-width:1000px){.layout{grid-template-columns:1fr}}
+  .mapcard{position:relative;overflow:hidden;background:#0e1a24}
+  #vp{position:relative;width:100%;height:min(70vh,740px);overflow:hidden;touch-action:none;cursor:grab;background:#0e1a24}
+  #vp.grabbing{cursor:grabbing}
+  #stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  #stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .pin{position:absolute;transform:translate(-50%,-100%) scale(var(--k,1));transform-origin:50% 100%;cursor:pointer;z-index:3}
+  .pin .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#241a00;font-weight:800;font-size:11.5px;
+    display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.5)}
+  .pin.sel .dot{background:#fff;color:var(--navy);box-shadow:0 0 0 4px rgba(201,162,39,.6)}
+  .pin.ghost .dot{background:rgba(255,255,255,.75);color:#8a7a4f;border-style:dashed}
+  .panel{overflow:hidden}
+  .phead{padding:10px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+  .psearch{padding:9px 12px;border-bottom:1px solid var(--line)}
+  .psearch input{width:100%;font:inherit;font-size:12.5px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:#fbfaf7}
+  .pfilters{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .pfilters button{font:inherit;font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#fbfaf7;cursor:pointer;color:#3c4a57}
+  .pfilters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .plist{max-height:min(58vh,600px);overflow:auto}
+  .pitem{display:flex;gap:9px;padding:8px 12px;border-bottom:1px solid #f2ede3;cursor:pointer;align-items:flex-start}
+  .pitem:hover{background:#fcfbf7}
+  .pitem.on{background:#fff8e6}
+  .pnum{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#eef2f6;color:#33414d;font-size:11px;font-weight:700;display:grid;place-items:center}
+  .pitem.placed .pnum{background:var(--gold);color:#241a00}
+  .pname{font-size:12.2px;line-height:1.45}
+  .pmeta{font-size:10.8px;color:var(--muted);margin-top:2px}
+  .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;margin-inline-end:5px}
+  .dotp.on{background:var(--green)} .dotp.off{background:#c9c2b4}
+  .empty{padding:20px;text-align:center;color:var(--muted);font-size:12.5px}
+  .popup{position:absolute;inset-inline-start:12px;bottom:12px;max-width:330px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:11px 13px;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:6;display:none}
+  .popup.show{display:block}
+  .popup .nm{font-size:13px;font-weight:700;line-height:1.45}
+  .popup .mt{font-size:11.5px;color:var(--muted);margin:4px 0 8px}
+  .popup a{font-size:12px;color:var(--navy2);text-decoration:none;border:1px solid #cfd9e2;background:#f6f9fc;padding:3px 10px;border-radius:999px;display:inline-block;margin-inline-end:6px}
+  .tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:600}
+  .tag.yes{background:#e7f3ec;color:#15643d;border:1px solid #bfe0cd}
+  .tag.no{background:#fbeae7;color:#a83224;border:1px solid #f0c9c2}
+  .tag.ext{background:#e7f0f8;color:#1e5a86;border:1px solid #c2d8ea}
+  .hintchip{position:absolute;top:10px;inset-inline-start:10px;background:rgba(12,36,56,.86);color:#f0d98a;font-size:11.5px;
+    padding:5px 11px;border-radius:999px;z-index:6;display:none;max-width:calc(100% - 20px)}
+  .hintchip.show{display:block}
+  .note{margin-top:12px;padding:11px 14px;font-size:12.2px;color:#5d6a76;background:#fffdf8;border:1px dashed #ded4bd;border-radius:12px;line-height:1.7}
+  .note b{color:#4a5058}
+  .foot{margin-top:14px;font-size:11.6px;color:#7b8792;text-align:center;line-height:1.8}
+  .toast{position:fixed;inset-inline-start:50%;transform:translateX(50%);bottom:24px;background:#12202e;color:#fff;font-size:13px;
+    padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  .toast.show{opacity:1}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:inherit;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#33414d;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn:hover{border-color:#c9c1ae}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.danger{background:#fff;border-color:#e8bdb6;color:#a83224}
+  .selbar{padding:11px 14px;margin-bottom:10px;border-radius:12px;background:#fffdf3;border:1px solid #ecdfae;border-right:4px solid var(--gold);
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .selbar b{color:#2c2515}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/></svg></div>
+    <div>
+      <h1>إضافة مواقع المشاريع</h1>
+      <p class="sub">مهرجان الملك عبدالعزيز للإبل · اختر المشروع ثم اضغط على موقعه في صورة الأقمار الصناعية</p>
+    </div>
+  </div>
+  <div class="top-badges">
+    <span class="badge gold">يرصد المواقع — لا يضع أي موقع من نفسه</span>
+    <a class="badge nav" href="./index.html">الخريطة</a>
+    <a class="badge nav" href="./projects.html">فهرس المشاريع</a>
+    <a class="badge nav on" href="./pin.html">إضافة المواقع</a>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="selbar" id="selbar">
+    <span id="selText">اختر مشروعاً من القائمة، ثم اضغط على موقعه في الصورة.</span>
+    <button class="btn danger" id="delBtn" style="display:none">حذف موقع هذا المشروع</button>
+  </div>
+
+  <div class="card toolbar">
+    <button class="zbtn" id="zin" title="تكبير">+</button>
+    <button class="zbtn" id="zout" title="تصغير">−</button>
+    <button class="zbtn" id="zfit" title="ملاءمة الشاشة">⤢</button>
+    <button class="btn primary" id="dlBtn">تنزيل ملف المواقع (pins.json)</button>
+    <button class="btn" id="copyBtn">نسخ محتوى الملف</button>
+    <label class="btn" style="cursor:pointer">استيراد ملف<input type="file" id="impFile" accept="application/json,.json" style="display:none"></label>
+    <div class="count">
+      <span><span class="dotp on"></span>مرصود <b id="cPlaced">0</b></span>
+      <span><span class="dotp off"></span>غير مرصود <b id="cUnplaced">0</b></span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="card mapcard">
+      <div id="vp">
+        <div id="stage">
+          <img id="satImg" src="satellite.jpg" alt="صورة الأقمار الصناعية لموقع المهرجان">
+          <img id="planImg" src="map.jpg" alt="" style="display:none">
+          <div id="pinLayer" style="position:absolute;inset:0"></div>
+        </div>
+        <div class="hintchip" id="chipPlan"></div>
+        <div class="popup" id="popup" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="phead"><span>المشاريع</span><span style="font-size:11.5px;color:var(--muted)" id="listCount">—</span></div>
+      <div class="psearch"><input id="q" placeholder="ابحث باسم المشروع…"></div>
+      <div class="pfilters" id="filters">
+        <button class="on" data-f="all">الكل</button>
+        <button data-f="unplaced">غير مرصود</button>
+        <button data-f="placed">مرصود</button>
+      </div>
+      <div class="plist" id="list"></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>كيف تُحفظ المواقع:</b>
+    كل ضغطة على الصورة تُحفظ فوراً في هذا المتصفح، وتظهر في القائمة على اليسار مباشرة.
+    الملف الرسمي الذي تقرأه الخريطة هو <b>pins.json</b> في جذر الموقع، لذلك بعد الانتهاء اضغط
+    <b>«تنزيل ملف المواقع»</b> وأرسل الملف ليُثبَّت في اللوحة ويظهر على كل الأجهزة.
+    <span id="srcInfo" style="display:block;margin-top:6px;color:#7d6d43"></span>
+  </div>
+
+  <div class="foot">لوحة متابعة أعمال مهرجان الملك عبدالعزيز للإبل · إضافة مواقع المشاريع</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const ROWS = [
+["صيانة ونظافة وتشغيل موقع مهرجان الملك عبدالعزيز للإبل وتهيئة الموقع العام والأعمال التجميلية","التشغيل والتجهيزات الأساسية","prepared",[0]],
+["استئجار المولدات وتشغيلها","التشغيل والتجهيزات الأساسية","prepared",[]],
+["تركيب وفك واستئجار بيوت الشعر","التشغيل والتجهيزات الأساسية","prepared",[]],
+["فك واستئجار الخيام الأوروبية","التشغيل والتجهيزات الأساسية","prepared",[]],
+["تركيب وصيانة الكاميرات الأمنية للموقع + الهجن","التشغيل والتجهيزات الأساسية","prepared",[0]],
+["توريد وتركيب دورات مياه (كونتنس) بنظام الإبحار","التشغيل والتجهيزات الأساسية","prepared",[0]],
+["المحروقات","الخدمات والمخرجات","extended",[]],
+["العمالة والأعلاف","الخدمات والمخرجات","prepared",[]],
+["أغنية المهرجان","الخدمات والمخرجات","notprepared",[]],
+["صيانة ونقل وتركيب وتشغيل الشاشات","الخدمات والمخرجات","prepared",[]],
+["الأوشحة والقلائد والبارق","الخدمات والمخرجات","notprepared",[0]],
+["تصميم وتنفيذ الكؤوس الملكية","الخدمات والمخرجات","notprepared",[]],
+["احتياجات مسابقة الطبع","المسابقات والمنصة","prepared",[0]],
+["إشراف ومتابعة سباق الهجن","المسابقات والمنصة","notprepared",[]],
+["الكوادر البشرية - استقطاب متعاونين","المسابقات والمنصة","prepared",[]],
+["تنفيذ وتوريد كؤوس مسابقات مهرجان الملك عبدالعزيز للإبل للفئات الفردية","المسابقات والمنصة","notprepared",[]],
+["تصميم وتنفيذ وتشغيل طرح العهود لمهرجان الملك عبدالعزيز","المسابقات والمنصة","prepared",[0]],
+["تصميم وتنفيذ وتشغيل منصة العرض النهائي للمالك في منطقة الريبات وتنفيذ وتشغيل المخيم الثقافي","المسابقات والمنصة","notprepared",[0]],
+["مستلزمات واحتياجات لجنة فحص العينات","الفحص والإعلام والأمن والإعاشة","notprepared",[]],
+["الإشراف العمليات المحاسبية لمهرجان الملك عبدالعزيز","الفحص والإعلام والأمن والإعاشة","notprepared",[0]],
+["النقل التلفزيوني","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["خدمات الإنتاج والنشر والتسويق","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["خدمات وأعمال تشغيل الحراسات الأمنية","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["إعاشة","الفحص والإعلام والأمن والإعاشة","prepared",[]],
+["مشروع توريد مواد نظافة وعناية وصيانة وخدمات لوجستية لمخيم المشرف العام","الخدمات المساندة","notprepared",[]],
+["تقديم خدمات الضيافة لمخيم المشرف العام على مهرجان الملك عبدالعزيز للإبل","الخدمات المساندة","notprepared",[]],
+["توريد الاحتياجات الفنية","الخدمات المساندة","extended",[]],
+["تقديم خدمات إعاشة لمخيم المشرف العام","الخدمات المساندة","notprepared",[]],
+["فك وتركيب مخيم المشرف العام لمهرجان الملك عبدالعزيز","الخدمات المساندة","notprepared",[]],
+["استئجار كرفان ملكي لمدة شهر","الخدمات المساندة","notprepared",[]],
+["صيانة السيارات الكلاسيكية المتواجدة في موقع مهرجان الملك عبدالعزيز للإبل","المخيم الثقافي وبنية الخدمات","prepared",[]],
+["نقل وفك وتركيب مخيم ضيوف مهرجان الملك عبدالعزيز للإبل","المخيم الثقافي وبنية الخدمات","notprepared",[]],
+["تنفيذ وتشغيل المخيم الثقافي","المخيم الثقافي وبنية الخدمات","prepared",[]]
+].map((r,i)=>({no:i+1,name:r[0],type:r[1],status:r[2],unsure:r[3]}));
+
+const IMG = { w:1600, h:900 };
+const PLAN = { w:1985, h:3575 };
+const KEY = 'festival-pins-v1';
+
+let layer = 'sat';
+let s = 1, tx = 0, ty = 0;
+let pins = {};          // { "7": {x:0.4,y:0.6}, ... }
+let removed = [];
+
+const vp = document.getElementById('vp');
+const stage = document.getElementById('stage');
+const satImg = document.getElementById('satImg');
+const planImg = document.getElementById('planImg');
+const pinLayer = document.getElementById('pinLayer');
+
+function dims(){ return layer === 'sat' ? IMG : PLAN; }
+
+function applyTransform(){
+  stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+  stage.style.setProperty('--k', (1/s).toFixed(4));
+}
+function fit(){
+  const d = dims();
+  const vw = vp.clientWidth, vh = vp.clientHeight;
+  s = Math.min(vw/d.w, vh/d.h) * 0.98;
+  tx = (vw - d.w*s)/2;
+  ty = (vh - d.h*s)/2;
+  applyTransform();
+}
+function zoomAt(px, py, factor){
+  const ns = Math.max(0.05, Math.min(8, s*factor));
+  tx = px - (px - tx) * (ns/s);
+  ty = py - (py - ty) * (ns/s);
+  s = ns;
+  applyTransform();
+}
+function centerZoom(f){
+  zoomAt(vp.clientWidth/2, vp.clientHeight/2, f);
+}
+
+/* pointer pan / pinch / tap */
+const pts = new Map();
+let startDist = 0, startScale = 1, startMid = null, startTx = 0, startTy = 0;
+let moved = 0, downAt = 0, tapStart = null;
+
+vp.addEventListener('pointerdown', e => {
+  vp.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pts.size === 1){
+    moved = 0; downAt = Date.now();
+    tapStart = {x:e.clientX, y:e.clientY};
+    startTx = tx; startTy = ty;
+    vp.classList.add('grabbing');
+  } else if (pts.size === 2){
+    const [a,b] = [...pts.values()];
+    startDist = Math.hypot(a.x-b.x, a.y-b.y);
+    startScale = s;
+    startMid = {x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+    startTx = tx; startTy = ty;
+  }
+});
+
+vp.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId);
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pts.size === 1){
+    const dx = e.clientX - tapStart.x, dy = e.clientY - tapStart.y;
+    moved = Math.max(moved, Math.hypot(dx, dy));
+    tx = startTx + dx; ty = startTy + dy;
+    applyTransform();
+  } else if (pts.size === 2){
+    const [a,b] = [...pts.values()];
+    const dist = Math.hypot(a.x-b.x, a.y-b.y);
+    const mid = {x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+    const rect = vp.getBoundingClientRect();
+    const ns = Math.max(0.05, Math.min(8, startScale * (dist/startDist)));
+    const k = ns/startScale;
+    tx = (mid.x-rect.left) - ((startMid.x-rect.left) - startTx) * k;
+    ty = (mid.y-rect.top) - ((startMid.y-rect.top) - startTy) * k;
+    s = ns;
+    moved = 99;
+    applyTransform();
+  }
+});
+
+function endPointer(e){
+  if (!pts.has(e.pointerId)) return;
+  const wasSingle = pts.size === 1;
+  pts.delete(e.pointerId);
+  if (pts.size === 0){
+    vp.classList.remove('grabbing');
+    if (wasSingle && moved < 9 && Date.now()-downAt < 700){
+      onTap(e.clientX, e.clientY);
+    }
+  }
+}
+vp.addEventListener('pointerup', endPointer);
+vp.addEventListener('pointercancel', e => { pts.delete(e.pointerId); vp.classList.remove('grabbing'); });
+
+vp.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = vp.getBoundingClientRect();
+  zoomAt(e.clientX-r.left, e.clientY-r.top, e.deltaY < 0 ? 1.12 : 0.89);
+}, {passive:false});
+
+vp.addEventListener('dblclick', e => {
+  const r = vp.getBoundingClientRect();
+  zoomAt(e.clientX-r.left, e.clientY-r.top, 1.6);
+});
+
+function onTap(){ /* overridden per page */ }
+
+function toImage(clientX, clientY){
+  const r = vp.getBoundingClientRect();
+  const d = dims();
+  const x = ((clientX - r.left) - tx) / s / d.w;
+  const y = ((clientY - r.top) - ty) / s / d.h;
+  return {x: Math.min(1, Math.max(0, x)), y: Math.min(1, Math.max(0, y))};
+}
+
+function setLayer(l){
+  layer = l;
+  const d = dims();
+  stage.style.width = d.w + 'px';
+  stage.style.height = d.h + 'px';
+  satImg.style.display = (l === 'sat') ? 'block' : 'none';
+  planImg.style.display = (l === 'plan') ? 'block' : 'none';
+  pinLayer.style.display = (l === 'sat') ? 'block' : 'none';
+  document.getElementById('chipPlan').classList.toggle('show', l === 'plan');
+  document.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('on', b.dataset.layer === l));
+  fit();
+  drawPins();
+}
+
+/* pins */
+function drawPins(){
+  if (layer !== 'sat'){ pinLayer.innerHTML = ''; return; }
+  pinLayer.innerHTML = '';
+  ROWS.forEach(r => {
+    const p = pins[String(r.no)];
+    if (!p) return;
+    const el = document.createElement('div');
+    el.className = 'pin' + (String(r.no) === String(selected) ? ' sel' : '');
+    el.style.left = (p.x * IMG.w) + 'px';
+    el.style.top  = (p.y * IMG.h) + 'px';
+    el.dataset.no = r.no;
+    el.innerHTML = '<div class="dot">' + r.no + '</div>';
+    el.addEventListener('click', ev => { ev.stopPropagation(); selectProject(r.no, true); });
+    pinLayer.appendChild(el);
+  });
+}
+
+async function loadPins(){
+  let base = {pins:{}, removed:[]};
+  try {
+    const res = await fetch('pins.json?ts=' + Date.now(), {cache:'no-store'});
+    if (res.ok){
+      const j = await res.json();
+      base.pins = j.pins || {};
+      base.removed = j.removed || [];
+    }
+  } catch(e){ /* offline or file:// */ }
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  window.__baseCount = Object.keys(base.pins || {}).length;
+  window.__localCount = local ? Object.keys(local.pins || {}).length : 0;
+  pins = Object.assign({}, base.pins);
+  (base.removed || []).forEach(n => { delete pins[String(n)]; });
+  if (local){
+    (local.removed || []).forEach(n => { delete pins[String(n)]; });
+    Object.keys(local.pins || {}).forEach(k => { pins[k] = local.pins[k]; });
+    removed = local.removed || [];
+  }
+  drawPins();
+  if (typeof afterPins === 'function') afterPins();
+}
+
+function saveLocal(){
+  const payload = { pins: {}, removed: removed };
+  Object.keys(pins).forEach(k => { payload.pins[k] = pins[k]; });
+  localStorage.setItem(KEY, JSON.stringify(payload));
+}
+
+function exportJSON(){
+  const payload = {
+    version: 1,
+    image: 'satellite.jpg',
+    image_size: [IMG.w, IMG.h],
+    updated: new Date().toISOString(),
+    note: 'مواقع المشاريع على صورة الأقمار الصناعية: كل موقع نسبة من عرض الصورة وارتفاعها (0-1).',
+    pins: {}
+  };
+  Object.keys(pins).sort((a,b)=>a-b).forEach(k => { payload.pins[k] = pins[k]; });
+  if (removed.length) payload.removed = removed;
+  return JSON.stringify(payload, null, 2);
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window.__tt); window.__tt = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+
+const LABEL = { prepared:'تم إعداد الكراسة', notprepared:'لم يتم إعداد كراسة', extended:'تم تمديد المشروع' };
+const CLS = { prepared:'yes', notprepared:'no', extended:'ext' };
+let selected = null, filter = 'all', query = '';
+
+const listEl = document.getElementById('list');
+const selText = document.getElementById('selText');
+const delBtn = document.getElementById('delBtn');
+
+function placed(n){ return !!pins[String(n)]; }
+
+function renderList(){
+  const rows = ROWS.filter(r => {
+    if (query && !r.name.includes(query)) return false;
+    if (filter === 'placed' && !placed(r.no)) return false;
+    if (filter === 'unplaced' && placed(r.no)) return false;
+    return true;
+  });
+  listEl.innerHTML = '';
+  if (!rows.length) listEl.innerHTML = '<div class="empty">لا مشاريع مطابقة.</div>';
+  rows.forEach(r => {
+    const el = document.createElement('div');
+    el.className = 'pitem' + (placed(r.no) ? ' placed' : '') + (r.no === selected ? ' on' : '');
+    el.innerHTML =
+      '<div class="pnum">' + r.no + '</div>' +
+      '<div><div class="pname">' + r.name + '</div>' +
+      '<div class="pmeta"><span class="dotp ' + (placed(r.no) ? 'on' : 'off') + '"></span>' +
+      (placed(r.no) ? 'مرصود' : 'غير مرصود') + ' · ' + r.type + '</div></div>';
+    el.addEventListener('click', () => selectProject(r.no));
+    listEl.appendChild(el);
+  });
+  document.getElementById('listCount').textContent = rows.length + ' من ' + ROWS.length;
+}
+
+function counts(){
+  const p = ROWS.filter(r => placed(r.no)).length;
+  document.getElementById('cPlaced').textContent = p;
+  document.getElementById('cUnplaced').textContent = ROWS.length - p;
+  const info = document.getElementById('srcInfo');
+  if (info) info.textContent = 'مواقع مثبتة في ملف pins.json: ' + (window.__baseCount||0) +
+    ' · مواقع محفوظة على هذا المتصفح: ' + Object.keys(pins).length;
+}
+
+function selectProject(no, focusPin){
+  selected = no;
+  const r = ROWS.find(x => x.no === no);
+  selText.innerHTML = 'المشروع المحدد: <b>' + r.no + ' — ' + r.name + '</b>' +
+    (placed(no) ? ' <span style="color:#15643d">(مرصود — اضغط على الصورة لنقله)</span>' : ' <span style="color:#a83224">(غير مرصود — اضغط على موقعه)</span>');
+  delBtn.style.display = placed(no) ? 'inline-block' : 'none';
+  renderList(); drawPins();
+  if (placed(no) && focusPin){
+    const p = pins[String(no)], d = dims();
+    s = Math.max(s, Math.min(3, vp.clientWidth/(d.w*0.3)));
+    tx = vp.clientWidth/2 - p.x*d.w*s;
+    ty = vp.clientHeight/2 - p.y*d.h*s;
+    applyTransform();
+  }
+}
+
+function onTap(clientX, clientY){
+  if (!selected){ toast('اختر مشروعاً من القائمة أولاً'); return; }
+  const p = toImage(clientX, clientY);
+  pins[String(selected)] = { x: Math.round(p.x*10000)/10000, y: Math.round(p.y*10000)/10000 };
+  removed = removed.filter(n => String(n) !== String(selected));
+  saveLocal(); drawPins(); renderList(); counts();
+  selectProject(selected);
+  toast('تم حفظ موقع المشروع ' + selected + ' على هذا المتصفح');
+}
+
+function afterPins(){ counts(); renderList(); }
+
+delBtn.addEventListener('click', () => {
+  if (!selected) return;
+  delete pins[String(selected)];
+  if (!removed.includes(selected)) removed.push(selected);
+  saveLocal(); drawPins(); renderList(); counts();
+  const keep = selected; selectProject(keep);
+  toast('تم حذف موقع المشروع ' + selected);
+});
+
+document.getElementById('zin').addEventListener('click', () => centerZoom(1.4));
+document.getElementById('zout').addEventListener('click', () => centerZoom(0.71));
+document.getElementById('zfit').addEventListener('click', fit);
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); renderList(); });
+document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); filter = b.dataset.f; renderList();
+}));
+
+document.getElementById('dlBtn').addEventListener('click', () => {
+  const blob = new Blob([exportJSON()], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pins.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('تم تنزيل pins.json — أرسله لتثبيت المواقع');
+});
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const txt = exportJSON();
+  try { await navigator.clipboard.writeText(txt); toast('تم نسخ محتوى الملف'); }
+  catch(e){ toast('تعذر النسخ — استخدم زر التنزيل'); }
+});
+
+document.getElementById('impFile').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const j = JSON.parse(rd.result);
+      Object.keys(j.pins || {}).forEach(k => { pins[k] = j.pins[k]; });
+      (j.removed || []).forEach(n => { delete pins[String(n)]; });
+      saveLocal(); drawPins(); renderList(); counts();
+      toast('تم استيراد ' + Object.keys(j.pins || {}).length + ' موقعاً');
+    } catch(err){ toast('الملف غير صالح'); }
+  };
+  rd.readAsText(f);
+});
+
+window.addEventListener('resize', () => fit());
+
+setLayer('sat');
+loadPins().then(() => {
+  const p = new URLSearchParams(location.search).get('p');
+  if (p) selectProject(parseInt(p,10), true);
+});
+
+</script>
+</body>
+</html>
