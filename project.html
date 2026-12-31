@@ -110,8 +110,8 @@
       </svg>
     </div>
     <div>
-      <h1>لوحة المشروع</h1>
-      <p class="sub">مهرجان الملك عبدالعزيز للإبل · لوحة مستقلة لكل مشروع من جدول المشاريع</p>
+      <h1 id="topTitle">لوحة المشروع</h1>
+      <p class="sub" id="topSub">مهرجان الملك عبدالعزيز للإبل · لوحة مستقلة لكل مشروع من جدول المشاريع</p>
     </div>
   </div>
   <div class="top-badges">
@@ -404,6 +404,11 @@ function renderSheet(){
     '</div>';
 
   const kw = document.getElementById('kpiWrap'); if (kw) kw.style.display = 'block';
+  const OFFICIAL = 'مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان';
+  document.title = OFFICIAL + ' — مهرجان الملك عبدالعزيز للإبل';
+  const tt = document.getElementById('topTitle'); if (tt){ tt.textContent = OFFICIAL; tt.style.fontSize = '16.5px'; tt.style.lineHeight = '1.45'; tt.style.maxWidth = '760px'; }
+  const ts = document.getElementById('topSub'); if (ts) ts.textContent = 'مهرجان الملك عبدالعزيز للإبل · المقاول: الشعاع للخيام';
+  const hn = document.getElementById('heroName'); if (hn) hn.textContent = OFFICIAL;
   const ct = document.getElementById('cmpThis');
   if (ct){ ct.textContent = fmt(SHEET4.totals.before); document.getElementById('cmpThisNote').textContent = 'من نموذج العميل — قبل الضريبة'; }
 
