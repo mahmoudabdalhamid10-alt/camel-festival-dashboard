@@ -126,11 +126,45 @@
     </div>
   </section>
 
+  <section class="card sec" style="margin-bottom:14px">
+    <h2>الأعمال داخل هذا البند</h2>
+    <p class="hint">الأعمال المكوّنة للبند، ووصف كل عمل وحالته والمنفّذ. المشروع مكتمل بحسب العميل، فحالة كل عمل «مكتمل».</p>
+    <table class="cmp">
+      <thead><tr><th style="width:30%">العمل</th><th>الوصف</th><th style="width:13%">الحالة</th><th style="width:17%">المنفّذ</th></tr></thead>
+      <tbody id="worksBody">
+        <tr>
+          <td id="wName">—</td>
+          <td>نص البند كما ورد في نموذج العميل. لم تصل تفاصيل إضافية عن الأعمال الداخلية لهذا البند، فلم تُضف أعمال من عند النظام.</td>
+          <td><span class="tag yes">مكتمل</span></td>
+          <td>الشعاع للخيام</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:10px">
+      <b>ملاحظة:</b> حالة «مكتمل» من العميل على مستوى المشروع كله، وليست حالة رصد لكل عمل على حدة.
+      وقائمة الأعمال الداخلية للبند لم تصل بعد؛ يُعرض البند كعمل واحد حتى تصل تفصيلاته.
+    </div>
+  </section>
+
   <section class="grid" style="grid-template-columns:1fr 1fr">
     <div class="card sec">
-      <h2>الشرح والتفاصيل</h2>
-      <p class="hint">وصف البند وتفاصيله كما يعطيها العميل.</p>
-      <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم يصل شرح لهذا البند؛ نص البند كما ورد في النموذج هو المذكور أعلاه فقط.</div></div>
+      <h2>التكلفة</h2>
+      <p class="hint">سعر البند من نموذج العميل، والتكلفة الفعلية والمنصرف.</p>
+      <div class="fields">
+        <div class="f"><span class="k">سعر البند (نموذج العميل)</span><span class="v"><b id="costPrice">—</b></span></div>
+        <div class="f"><span class="k">التكلفة الفعلية</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">المنصرف</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+      </div>
+    </div>
+
+    <div class="card sec">
+      <h2>موقعه من إجمالي الحزمة والنسخة السابقة</h2>
+      <p class="hint">إجمالي هذه الحزمة قبل الضريبة 265,500 ر.س، والمقارنة مع النسخة السابقة على مستوى الحزمة.</p>
+      <div class="fields">
+        <div class="f"><span class="k">إجمالي الحزمة (قبل الضريبة)</span><span class="v"><b>265,500 ر.س</b> <span class="src">— رقم العميل</span></span></div>
+        <div class="f"><span class="k">نسبة هذا البند من الإجمالي</span><span class="v"><span class="await">تُحسب بعد تأكيد العميل: هل السعر للبند أم للوحدة؟</span></span></div>
+        <div class="f"><span class="k">مقارنة النسخة السابقة</span><span class="v">على مستوى الحزمة في <a href="./project.html?p=4">لوحة المشروع</a></span></div>
+      </div>
     </div>
 
     <div class="card sec">
@@ -138,19 +172,14 @@
       <p class="hint">البنود أو الأعمال المجاورة لهذا البند على الموقع.</p>
       <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم تُحدد أي أعمال مجاورة، ولم تُستنتج من موقع أو قسم.</div></div>
     </div>
-
-    <div class="card sec">
-      <h2>المكونات</h2>
-      <p class="hint">مكونات البند وتفاصيلها.</p>
-      <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم تصل قائمة مكونات هذا البند.</div></div>
-    </div>
   </section>
 
   <div class="note">
     <b>ما يحتاجه هذا البند من العميل:</b>
     <ol class="need">
-      <li><b>الشرح والتفاصيل</b> و<b>المكونات</b>.</li>
+      <li><b>تفاصيل الأعمال الداخلية</b> للبند، إن كانت له أعمال متعددة.</li>
       <li><b>الأعمال المجاورة</b> للبند.</li>
+      <li><b>التكلفة الفعلية والمنصرف</b>، وإجمالي النسخة السابقة للمقارنة.</li>
     </ol>
   </div>
 
@@ -225,6 +254,8 @@ if (!it){
   document.getElementById('pQty').textContent = 'الكمية: ' + it.qty;
   document.getElementById('pPrice').textContent = 'السعر: ' + fmt(it.price) + ' ر.س';
   const cp = document.getElementById('cPrice'); if (cp) cp.textContent = fmt(it.price) + ' ر.س';
+  const wn = document.getElementById('wName'); if (wn) wn.textContent = it.name;
+  const cpp = document.getElementById('costPrice'); if (cpp) cpp.textContent = fmt(it.price) + ' ر.س';
   const prev = ITEMS.find(x => x.no === it.no - 1);
   const next = ITEMS.find(x => x.no === it.no + 1);
   const pl = document.getElementById('prevLink'), nl = document.getElementById('nextLink');
