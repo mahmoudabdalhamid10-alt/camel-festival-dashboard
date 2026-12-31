@@ -74,6 +74,15 @@
   .cost .val{font-size:26px;font-weight:700;color:#9aa3ab;margin:4px 0 6px}
   .cmp td.c{font-variant-numeric:tabular-nums}
   .chartbox{margin-top:12px;border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:22px;text-align:center;color:#8a7a4f;font-size:12.5px}
+  .secrow td{background:#f6f2e8;font-weight:700;font-size:12.5px;color:#33414d}
+  .subrow td{background:#fffdf3;font-weight:700;font-size:12.5px;color:#2c3a47;border-bottom:2px solid #ecdfae}
+  .seccount{font-weight:400;color:var(--muted);font-size:11.5px}
+  .totbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.totbox{grid-template-columns:1fr}}
+  .tot{padding:14px 16px;border-right:4px solid var(--gold);background:#fff}
+  .tot .lab{font-size:12px;color:var(--muted)}
+  .tot .val{font-size:24px;font-weight:700;margin:3px 0 2px}
+  .tot .val small{font-size:12px;color:var(--muted);font-weight:600;margin-inline-start:4px}
   .need{margin:0;padding-inline-start:18px;font-size:12.5px;color:#4f5c68;line-height:1.9}
   .need b{color:#22303d}
   .note{margin-top:14px;padding:12px 16px;font-size:12.2px;color:#5d6a76;background:#fffdf8;
@@ -124,9 +133,9 @@
   <section class="grid">
     <div class="card sec">
       <h2>بنود المشروع وأحجامها وكمياتها</h2>
-      <p class="hint">قائمة بنود هذا المشروع مع وحدة القياس والكمية والحجم/المواصفات لكل بند.</p>
-      <table>
-        <thead>
+      <p class="hint" id="itemsHint">قائمة بنود هذا المشروع مع وحدة القياس والكمية والحجم/المواصفات لكل بند.</p>
+      <table id="itemsTable">
+        <thead id="itemsHead">
           <tr>
             <th style="width:40px">#</th>
             <th>البند</th>
@@ -135,7 +144,7 @@
             <th style="width:22%">الحجم / المواصفات</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="itemsBody">
           <tr><td colspan="5">
             <div class="awaitbig">
               <div class="t">بانتظار قائمة بنود المشروع من العميل</div>
@@ -144,6 +153,7 @@
           </td></tr>
         </tbody>
       </table>
+      <div id="sheetTotals" style="display:none"></div>
     </div>
 
     <div class="card sec">
@@ -172,6 +182,7 @@
       <div class="card cost"><div class="lab">التكلفة الفعلية</div><div class="val">—</div><span class="await">بانتظار بيانات التكلفة</span></div>
       <div class="card cost"><div class="lab">المنصرف حتى الآن</div><div class="val">—</div><span class="await">بانتظار بيانات التكلفة</span></div>
     </div>
+    <div id="modelTotals" style="display:none"></div>
   </section>
 
   <section class="card sec">
@@ -197,7 +208,7 @@
 
   <div class="note">
     <b>ما يحتاجه هذا المشروع من العميل لإكمال لوحته:</b>
-    <ol class="need">
+    <ol class="need" id="needList">
       <li><b>اسم المقاول / المنفّذ</b> للمشروع.</li>
       <li><b>بنود المشروع</b> مع وحدة القياس والكمية والحجم أو المواصفات لكل بند.</li>
       <li><b>التكلفة</b>: قيمة العقد، والتكلفة الفعلية أو المنصرف.</li>
@@ -291,6 +302,86 @@ if (!row){
   if (next){ nl.href = "project.html?p=" + next.no; nl.textContent = "المشروع التالي: " + next.name.slice(0, 42) + " ←"; }
   else { nl.classList.add("dis"); nl.textContent = "هذا آخر مشروع ←"; }
 }
+
+/* ---------- بيانات نموذج العميل (مشروع 4 فقط) ---------- */
+const SHEET4 = {
+  title: 'نموذج حصر واحتساب تكاليف مشروع استئجار وصيانة الخيام الاوربية',
+  sections: [
+    { name: 'الخيام الاوروبية بنظام الايجار', items: [["1","خيمة التحكيم المبدئي – 10×20 م","عدد",1,25000],["2","خيمة اللجنة الطبية (المختبر) – 25×40 م","عدد",1,45000],["3","خيمة طعام رئيس التحكيم – 10×15 م","عدد",1,14000],["4","خيمة اللجنة القانونية – 20×20 م","عدد",1,26000],["5","خيمة طعام نائب رئيس التحكيم – 10×15 م","عدد",1,14000],["6","خيمة اللجنة الإدارية – 10×15 م","عدد",1,16500],["7","خيمة التحكيم النهائي 10×20 م","عدد",1,20000]] },
+    { name: 'صيانة الخيام الأوروبية', items: [["8","المستشفى الميداني المقاس: 20م × 30م","عدد",1,12000],["9","خيمة لجنة الملاك بمواقف القرية المقاس: 20م × 20م","عدد",1,8000],["10","مركز فحص العبث بالدهناء المقاس: 20م × 20م","عدد",1,8000],["11","خيمة بمخيم اللجنة الإشرافية المقاس: 15م × 10م","عدد",1,3000],["12","القانونية القديمة المقاس: 5م × 5م","عدد",1,2000]] },
+    { name: 'تركيب الخيام القبيبية', items: [["13","سكن النادي VIP – قهوجية","عدد",1,2000],["14","سكن النادي VIP – مطبخ","عدد",1,2000],["15","خيمة التحكيم المبدئي – لجان الميدان","عدد",5,2000],["16","خيمة التحكيم المبدئي – خيمة قهوجية","عدد",1,2000],["17","الهجيج – قهوجية","عدد",1,2000],["18","اللجنة القانونية – قهوجية / مصلى / صالتي طعام / مطبخ","عدد",5,2000],["19","اللجنة القانونية – مظلة أمام الخيمة","عدد",1,2000],["20","رئيس التحكيم – قهوجية","عدد",1,2000],["21","رئيس التحكيم – حلاق / مغسلة","عدد",2,2000],["22","نائب رئيس التحكيم – قهوجية","عدد",1,2000],["23","المسار 1 – مكاتب استقبال","عدد",2,2000],["24","المسار 2 – مكاتب استقبال","عدد",2,2000],["25","المسار 3 – مكاتب استقبال","عدد",1,2000],["26","خلف المستشفى – قهوجية","عدد",1,2000],["27","مخيم رئيس مجلس الإدارة – مظلة سيارات","عدد",2,2000],["28","مخيم اللجنة الإشرافية – مطبخ","عدد",2,2000],["29","التحكيم النهائي – لجنة الميدان","عدد",1,2000],["30","التحكيم النهائي – قهوجية","عدد",1,2000],["31","المحمية – سكن عمال","عدد",2,2000],["32","فحص الوبر – مكاتب تسجيل","عدد",6,2000],["33","رئيس اتحاد الهجن – مطبخ / سكن عمال","عدد",3,2000],["34","المضمار – لجنة الميدان","عدد",6,2000]] },
+    { name: 'بيوت الشعر بنظام الإيجار', items: [["35","زون K – خيمة 5×8م أبيض","عدد",1,2000],["36","القانونية القديمة – خيمة 5×8م أبيض","عدد",1,2000],["37","مخيم رئيس التحكيم – خيمة 10×20م أبيض","عدد",1,12000],["38","مخيم نائب رئيس التحكيم – خيمة 10×20م أبيض","عدد",1,12000]] }
+  ],
+  totals: { before: 265500, vat: 39825, incl: 305325 }
+};
+
+function fmt(n){ return Number(n).toLocaleString('en-US'); }
+
+function renderSheet(){
+  const head = document.getElementById('itemsHead');
+  head.innerHTML = '<tr><th style="width:46px">م</th><th>البند</th><th style="width:78px">الوحدة</th><th style="width:78px">الكمية</th><th style="width:130px">السعر (ر.س)</th></tr>';
+
+  const tb = document.getElementById('itemsBody');
+  tb.innerHTML = '';
+  let grand = 0, count = 0;
+  SHEET4.sections.forEach(sec => {
+    const sub = sec.items.reduce((a, it) => a + it[4], 0);
+    grand += sub; count += sec.items.length;
+    const th = document.createElement('tr');
+    th.className = 'secrow';
+    th.innerHTML = '<td colspan="5">' + sec.name + ' <span class="seccount">(' + sec.items.length + ' بنداً)</span></td>';
+    tb.appendChild(th);
+    sec.items.forEach(it => {
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="num" style="color:var(--muted);font-weight:400">' + it[0] + '</td>' +
+        '<td class="tname">' + it[1] + '</td>' +
+        '<td class="ttype">' + it[2] + '</td>' +
+        '<td class="num">' + it[3] + '</td>' +
+        '<td class="num">' + fmt(it[4]) + '</td>';
+      tb.appendChild(tr);
+    });
+    const trs = document.createElement('tr');
+    trs.className = 'subrow';
+    trs.innerHTML = '<td colspan="4">إجمالي القسم: ' + sec.name + '</td><td class="num">' + fmt(sub) + '</td>';
+    tb.appendChild(trs);
+  });
+
+  document.getElementById('itemsHint').textContent =
+    'بنود المشروع من نموذج العميل: ' + count + ' بنداً في ' + SHEET4.sections.length +
+    ' أقسام، بالوحدة والكمية والسعر كما وردت في النموذج.';
+
+  const tot = document.getElementById('sheetTotals');
+  tot.style.display = 'block';
+  tot.innerHTML =
+    '<div class="note" style="margin-top:12px">' +
+      '<b>إجماليات النموذج:</b> هذه أرقام العميل كما وردت في نموذجه «' + SHEET4.title + '»، ' +
+      'ولم تُعد حسب الكميات. وهي إجمالي تكلفة مقدّر في النموذج، وليست قيمة عقد ولا منصرفاً فعلياً.' +
+    '</div>' +
+    '<div class="totbox" style="margin-top:10px">' +
+      '<div class="card tot"><div class="lab">الإجمالي قبل ضريبة القيمة المضافة</div><div class="val">' + fmt(SHEET4.totals.before) + '<small>ر.س</small></div></div>' +
+      '<div class="card tot"><div class="lab">ضريبة القيمة المضافة 15%</div><div class="val">' + fmt(SHEET4.totals.vat) + '<small>ر.س</small></div></div>' +
+      '<div class="card tot"><div class="lab">الإجمالي شامل ضريبة القيمة المضافة</div><div class="val">' + fmt(SHEET4.totals.incl) + '<small>ر.س</small></div></div>' +
+    '</div>';
+
+  const mt = document.getElementById('modelTotals');
+  mt.style.display = 'block';
+  mt.innerHTML =
+    '<div class="note" style="margin-top:12px">' +
+      '<b>إجمالي النموذج:</b> ' + fmt(SHEET4.totals.before) + ' ر.س قبل الضريبة · ' +
+      fmt(SHEET4.totals.vat) + ' ر.س ضريبة 15% · ' + fmt(SHEET4.totals.incl) +
+      ' ر.س شاملاً الضريبة — أرقام العميل من نموذجه، وليست قيمة عقد ولا منصرفاً فعلياً. ' +
+      'قيمة العقد والتكلفة الفعلية والمنصرف لم تصل بعد.' +
+    '</div>';
+
+  document.getElementById('needList').innerHTML =
+    '<li><b>اسم المقاول / المنفّذ</b> للمشروع.</li>' +
+    '<li><b>قيمة العقد والمنصرف الفعلي</b>: وصلت بنود النموذج وإجمالياته، ولم تصل قيمة العقد ولا ما صُرف فعلاً.</li>' +
+    '<li><b>أرقام النسخة السابقة</b>: إجمالي تكلفة هذا المشروع في النسخة السابقة، لحساب الفرق المالي.</li>';
+}
+
+if (row && row.no === 4) renderSheet();
+
 </script>
 </body>
 </html>
