@@ -228,13 +228,20 @@ function applyTransform(){
   stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
   stage.style.setProperty('--k', (1/s).toFixed(4));
 }
-function fit(){
-  const d = dims();
-  const vw = vp.clientWidth, vh = vp.clientHeight;
+function fitContain(){
+  const d = dims(), vw = vp.clientWidth, vh = vp.clientHeight;
   s = Math.min(vw/d.w, vh/d.h) * 0.98;
-  tx = (vw - d.w*s)/2;
-  ty = (vh - d.h*s)/2;
+  tx = (vw - d.w*s)/2; ty = (vh - d.h*s)/2;
   applyTransform();
+}
+function fitCover(){
+  const d = dims(), vw = vp.clientWidth, vh = vp.clientHeight;
+  s = Math.max(vw/d.w, vh/d.h);
+  tx = (vw - d.w*s)/2; ty = (vh - d.h*s)/2;
+  applyTransform();
+}
+function fit(){
+  if (layer === 'sat') fitCover(); else fitContain();
 }
 function zoomAt(px, py, factor){
   const ns = Math.max(0.05, Math.min(8, s*factor));
@@ -493,7 +500,7 @@ delBtn.addEventListener('click', () => {
 
 document.getElementById('zin').addEventListener('click', () => centerZoom(1.4));
 document.getElementById('zout').addEventListener('click', () => centerZoom(0.71));
-document.getElementById('zfit').addEventListener('click', fit);
+document.getElementById('zfit').addEventListener('click', () => { if (layer === 'sat') fitContain(); else fitCover(); });
 document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); renderList(); });
 document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
