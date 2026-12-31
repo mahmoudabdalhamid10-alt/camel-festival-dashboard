@@ -76,6 +76,9 @@
   .chartbox{margin-top:12px;border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:22px;text-align:center;color:#8a7a4f;font-size:12.5px}
   .secrow td{background:#f6f2e8;font-weight:700;font-size:12.5px;color:#33414d}
   .subrow td{background:#fffdf3;font-weight:700;font-size:12.5px;color:#2c3a47;border-bottom:2px solid #ecdfae}
+  .ilink{color:inherit;text-decoration:none;border-bottom:1px dashed #cfbf92}
+  .ilink:hover{color:#16405c;border-bottom-color:#16405c}
+  .itemrow:hover td{background:#fbf8ef}
   .seccount{font-weight:400;color:var(--muted);font-size:11.5px}
   .totbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media (max-width:760px){.totbox{grid-template-columns:1fr}}
@@ -333,9 +336,12 @@ function renderSheet(){
     tb.appendChild(th);
     sec.items.forEach(it => {
       const tr = document.createElement('tr');
+      tr.className = 'itemrow';
+      tr.style.cursor = 'pointer';
+      tr.addEventListener('click', () => { location.href = 'item.html?p=4&i=' + it[0]; });
       tr.innerHTML =
         '<td class="num" style="color:var(--muted);font-weight:400">' + it[0] + '</td>' +
-        '<td class="tname">' + it[1] + '</td>' +
+        '<td class="tname"><a class="ilink" href="item.html?p=4&i=' + it[0] + '">' + it[1] + ' ‹</a></td>' +
         '<td class="ttype">' + it[2] + '</td>' +
         '<td class="num">' + it[3] + '</td>' +
         '<td class="num">' + fmt(it[4]) + '</td>';
@@ -349,7 +355,7 @@ function renderSheet(){
 
   document.getElementById('itemsHint').textContent =
     'بنود المشروع من نموذج العميل: ' + count + ' بنداً في ' + SHEET4.sections.length +
-    ' أقسام، بالوحدة والكمية والسعر كما وردت في النموذج.';
+    ' أقسام، بالوحدة والكمية والسعر كما وردت في النموذج. اضغط على أي بند لعرض بطاقته.';
 
   const tot = document.getElementById('sheetTotals');
   tot.style.display = 'block';
