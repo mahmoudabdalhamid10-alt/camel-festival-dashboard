@@ -116,6 +116,8 @@
   .reset:hover{border-color:#c9c1ae}
   .tablewrap{max-height:760px;overflow:auto}
   .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+  .plink{font-size:12px;color:#16405c;text-decoration:none;border:1px solid #cfd9e2;background:#f6f9fc;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .plink:hover{background:#e8f0f7;border-color:#a9bccd}
   .starmark{color:#b8860b;font-weight:800;margin-inline-start:3px;cursor:help}
   .note{
     margin-top:14px;padding:12px 16px;font-size:12.2px;color:#5d6a76;background:#fffdf8;
@@ -162,6 +164,19 @@
         «تم إعداد الكراسة» / «لم يتم إعداد كراسة» / «تم تمديد المشروع» — و<b>ليس</b> عن نسبة الإنجاز التنفيذي للمشروع.
         هذه الصفحة لا تحتوي على مناطق أو تواريخ أو نسب إنجاز؛ البيانات المنقولة هي فقط ما ورد في الجدول:
         اسم المشروع، نوع المشروع، وحالة الكراسة.
+      </p>
+    </div>
+  </div>
+
+  <div class="notice" style="background:#f6f9fc;border-color:#cfdce8;border-right-color:#16405c">
+    <div class="ico" style="background:#16405c;color:#fff">◆</div>
+    <div>
+      <h3>هذه الصفحة فهرس المشاريع — ولكل مشروع لوحة مستقلة</h3>
+      <p>
+        جدول المشاريع هو فهرس المشاريع. لكل مشروع <b>لوحة خاصة به</b> (اضغط «فتح اللوحة» في آخر كل صف) تتضمّن:
+        بيانات المشروع والمقاول، بنود المشروع وأحجامها وكمياتها، التكلفة، ومقارنة بإجمالي النسخة السابقة من المهرجان والفرق بينهما.
+        لم تصل بعد بيانات المقاولين والبنود والكميات والتكاليف وأرقام النسخة السابقة، لذلك تظهر هذه الأقسام في كل لوحة
+        <b>بحالة «بانتظار بيانات العميل»</b> دون أي أرقام مقدّرة.
       </p>
     </div>
   </div>
@@ -239,8 +254,9 @@
           <tr>
             <th style="width:52px">#</th>
             <th>اسم المشروع</th>
-            <th style="width:26%">نوع المشروع</th>
-            <th style="width:20%">حالة الكراسة</th>
+            <th style="width:24%">نوع المشروع</th>
+            <th style="width:17%">حالة الكراسة</th>
+            <th style="width:13%">لوحة المشروع</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -251,7 +267,7 @@
   <div class="note">
     <b>المصدر والحدود:</b>
     <ul>
-      <li>المصدر: جدول «المشاريع» المستلم من العميل في صورة على الجوال (لم يصل ملف PDF الأصلي حتى إعداد هذه الصفحة)، وتم نقل <b>33 صفاً</b> كما هي مطبوعة، بنفس الترتيب.</li>
+      <li>المصدر: جدول «المشاريع» المستلم من العميل في صورة على الجوال (لم يصل ملف PDF الأصلي حتى إعداد هذه الصفحة)، وتم نقل <b>33 صفاً</b> كما هي مطبوعة، بنفس الترتيب، وتعمل هذه الصفوف كفهرس للمشاريع.</li>
       <li>الأعمدة المنقولة هي فقط: اسم المشروع، نوع المشروع، حالة الكراسة. لم يُضف أي منطقة أو تاريخ أو نسبة إنجاز، ولم تُربط هذه الصفوف بأي عنصر على المخطط.</li>
       <li>الخلايا المعلَّمة بـ <span class="starmark">*</span> كلمات لم تكن واضحة تماماً في الصورة؛ كُتبت بأقرب قراءة ممكنة، وهي مسجَّلة في تقرير التسليم للمراجعة.</li>
     </ul>
@@ -405,12 +421,13 @@ function render(){
       '<td class="num" style="color:var(--muted);font-weight:400">' + r.no + '</td>' +
       '<td class="tname">' + nm + '</td>' +
       '<td class="ttype">' + tp + '</td>' +
-      '<td><span class="tag ' + (r.status==="prepared"?"yes":r.status==="notprepared"?"no":"ext") + '">' + LABEL[r.status] + '</span></td>';
+      '<td><span class="tag ' + (r.status==="prepared"?"yes":r.status==="notprepared"?"no":"ext") + '">' + LABEL[r.status] + '</span></td>' +
+      '<td><a class="plink" href="project.html?p=' + r.no + '">فتح اللوحة ←</a></td>';
     tb.appendChild(tr);
   });
   if (!list.length){
     const tr = document.createElement("tr");
-    tr.innerHTML = '<td colspan="4" class="empty">لا توجد صفوف مطابقة للفلتر الحالي.</td>';
+    tr.innerHTML = '<td colspan="5" class="empty">لا توجد صفوف مطابقة للفلتر الحالي.</td>';
     tb.appendChild(tr);
   }
   document.getElementById("tblHint").textContent =
