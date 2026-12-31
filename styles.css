@@ -121,3 +121,12 @@ a{ color:var(--navy-600); }
 .chart-card{padding:16px 18px 18px}
 .grid{display:grid !important;gap:14px !important;grid-template-columns:1fr 1fr !important}
 @media (max-width:900px){.grid{grid-template-columns:1fr !important}}
+
+/* header internals */
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.6)}
+.mark svg{width:24px;height:24px;display:block}
+.top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top h1,.top .sub{margin:0}
