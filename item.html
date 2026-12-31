@@ -103,7 +103,7 @@
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/></svg></div>
     <div>
       <h1>بطاقة البند</h1>
-      <p class="sub">مهرجان الملك عبدالعزيز للإبل · بطاقة مستقلة لكل بند من بنود المشروع</p>
+      <p class="sub" id="topSub">مهرجان الملك عبدالعزيز للإبل · بطاقة مستقلة لكل بند من بنود المشروع</p>
     </div>
   </div>
   <div class="top-badges">
@@ -196,7 +196,8 @@
 <script>
 
 const PROJECT = 4;
-const PROJECT_NAME = 'فك واستئجار الخيام الأوروبية';
+const PROJECT_NAME = 'مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان';
+const PROJECT_SHORT = 'فك واستئجار الخيام الأوروبية';
 const ITEMS = [
 {"no":1,"name":"خيمة التحكيم المبدئي – 10×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":25000},
 {"no":2,"name":"خيمة اللجنة الطبية (المختبر) – 25×40 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":45000},
@@ -248,9 +249,10 @@ if (!it){
   document.getElementById('heroK').textContent = 'لم يتم تحديد بند';
   document.getElementById('heroName').textContent = 'اختر بنداً من لوحة المشروع';
 } else {
-  document.title = 'البند ' + it.no + ' — ' + it.name;
+  document.title = 'البند ' + it.no + ' — ' + it.name + ' · ' + PROJECT_NAME;
   document.getElementById('crumbItem').textContent = 'البند ' + it.no;
-  document.getElementById('heroK').textContent = 'البند ' + it.no + ' من ' + ITEMS.length + ' · مشروع ' + PROJECT + ' — ' + PROJECT_NAME;
+  document.getElementById('heroK').textContent = 'البند ' + it.no + ' من ' + ITEMS.length + ' · ' + PROJECT_NAME;
+  const tsub = document.getElementById('topSub'); if (tsub) tsub.textContent = PROJECT_NAME;
   document.getElementById('heroName').textContent = it.name;
   document.getElementById('pSec').textContent = 'القسم: ' + it.sec;
   document.getElementById('pQty').textContent = 'الكمية: ' + it.qty;
