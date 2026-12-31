@@ -94,6 +94,8 @@
   .pager a.dis{opacity:.4;pointer-events:none}
   .foot{margin-top:16px;font-size:11.8px;color:#7b8792;text-align:center;line-height:1.8}
 </style>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
@@ -162,7 +164,7 @@
       <p class="hint">إجمالي هذه الحزمة قبل الضريبة 265,500 ر.س، والمقارنة مع النسخة السابقة على مستوى الحزمة.</p>
       <div class="fields">
         <div class="f"><span class="k">إجمالي الحزمة (قبل الضريبة)</span><span class="v"><b>265,500 ر.س</b> <span class="src">— رقم العميل</span></span></div>
-        <div class="f"><span class="k">نسبة هذا البند من الإجمالي</span><span class="v"><span class="await">تُحسب بعد تأكيد العميل: هل السعر للبند أم للوحدة؟</span></span></div>
+        <div class="f"><span class="k">نسبة هذا البند من الإجمالي</span><span class="v"><b id="shareVal">—</b> <span class="src">— مجموع أسعار البنود = إجمالي النموذج</span></span></div>
         <div class="f"><span class="k">مقارنة النسخة السابقة</span><span class="v">على مستوى الحزمة في <a href="./project.html?p=4">لوحة المشروع</a></span></div>
       </div>
     </div>
@@ -256,6 +258,7 @@ if (!it){
   const cp = document.getElementById('cPrice'); if (cp) cp.textContent = fmt(it.price) + ' ر.س';
   const wn = document.getElementById('wName'); if (wn) wn.textContent = it.name;
   const cpp = document.getElementById('costPrice'); if (cpp) cpp.textContent = fmt(it.price) + ' ر.س';
+  const sh = document.getElementById('shareVal'); if (sh) sh.textContent = (it.price/265500*100).toFixed(1) + '%';
   const prev = ITEMS.find(x => x.no === it.no - 1);
   const next = ITEMS.find(x => x.no === it.no + 1);
   const pl = document.getElementById('prevLink'), nl = document.getElementById('nextLink');
