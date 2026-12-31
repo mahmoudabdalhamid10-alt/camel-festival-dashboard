@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة البند — مهرجان الملك عبدالعزيز للإبل</title>
+<style>
+  :root{
+    --ink:#12202e; --muted:#65727f; --paper:#f4f1ea; --card:#ffffff;
+    --line:#e5ded1; --navy:#0c2438; --navy2:#16405c; --gold:#c9a227;
+    --green:#1f7a4d; --amber:#cf8a09; --red:#bf3b2c; --grey:#9aa3ab;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI","Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:14px; line-height:1.55;
+  }
+  h1,h2,h3{margin:0;font-weight:700}
+  a{color:inherit}
+  .top{
+    background:linear-gradient(120deg,#0b2133 0%,#143a54 60%,#1b4a67 100%);
+    color:#fff; padding:16px 26px 18px; border-bottom:3px solid var(--gold);
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px}
+  .mark{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(201,162,39,.55); display:grid;place-items:center; flex:0 0 auto}
+  .mark svg{width:26px;height:26px;display:block}
+  .top h1{font-size:20px;letter-spacing:.2px}
+  .top .sub{margin:2px 0 0;font-size:12.5px;color:#b9c9d6}
+  .top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .badge{font-size:11.5px;padding:5px 11px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e8eef3}
+  .badge.gold{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.6);color:#f0d98a}
+  .badge.nav:hover{background:rgba(255,255,255,.2)}
+  .wrap{max-width:1420px;margin:0 auto;padding:18px 18px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 1px 2px rgba(18,32,46,.04), 0 8px 24px -18px rgba(18,32,46,.35)}
+  .crumb{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .crumb a{text-decoration:none;color:var(--navy2)}
+  .hero{padding:18px 20px 16px;margin-bottom:14px;border-right:5px solid var(--gold)}
+  .hero .k{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .hero h1{font-size:22px;line-height:1.45}
+  .hero .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .pill{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#faf7f0;color:#3f4d59}
+  .tag{display:inline-block;font-size:12px;padding:4px 11px;border-radius:999px;font-weight:600}
+  .tag.yes{background:#e7f3ec;color:#15643d;border:1px solid #bfe0cd}
+  .tag.no{background:#fbeae7;color:#a83224;border:1px solid #f0c9c2}
+  .tag.ext{background:#e7f0f8;color:#1e5a86;border:1px solid #c2d8ea}
+  .grid{display:grid;grid-template-columns:1.45fr .85fr;gap:14px;margin-bottom:14px}
+  @media (max-width:1050px){.grid{grid-template-columns:1fr}}
+  .sec{padding:14px 16px 16px}
+  .sec h2{font-size:15px;margin-bottom:2px}
+  .sec .hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .fields{display:grid;grid-template-columns:1fr;gap:8px}
+  .f{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid #f1ece1;font-size:13px}
+  .f:last-child{border-bottom:0}
+  .f .k{color:var(--muted);flex:0 0 auto}
+  .f .v{font-weight:600;text-align:left}
+  .await{display:inline-block;border:1px dashed #d9cfb4;background:#fdfbf3;color:#8a7a4f;
+    border-radius:8px;padding:3px 10px;font-size:11.8px;font-weight:600}
+  .awaitbig{border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:26px 18px;text-align:center}
+  .awaitbig .t{font-size:13.5px;color:#7d6d43;font-weight:700;margin-bottom:4px}
+  .awaitbig .s{font-size:12px;color:#9a8a5f}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #efeade;vertical-align:middle}
+  thead th{background:#faf7f0;font-size:12px;color:#5d6a76;font-weight:700;border-bottom:1px solid var(--line)}
+  .costs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.costs{grid-template-columns:1fr}}
+  .cost{padding:14px 16px;border-right:4px solid var(--grey)}
+  .cost .lab{font-size:12px;color:var(--muted)}
+  .cost .val{font-size:26px;font-weight:700;color:#9aa3ab;margin:4px 0 6px}
+  .cmp td.c{font-variant-numeric:tabular-nums}
+  .chartbox{margin-top:12px;border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:22px;text-align:center;color:#8a7a4f;font-size:12.5px}
+  .secrow td{background:#f6f2e8;font-weight:700;font-size:12.5px;color:#33414d}
+  .subrow td{background:#fffdf3;font-weight:700;font-size:12.5px;color:#2c3a47;border-bottom:2px solid #ecdfae}
+  .seccount{font-weight:400;color:var(--muted);font-size:11.5px}
+  .totbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.totbox{grid-template-columns:1fr}}
+  .tot{padding:14px 16px;border-right:4px solid var(--gold);background:#fff}
+  .tot .lab{font-size:12px;color:var(--muted)}
+  .tot .val{font-size:24px;font-weight:700;margin:3px 0 2px}
+  .tot .val small{font-size:12px;color:var(--muted);font-weight:600;margin-inline-start:4px}
+  .need{margin:0;padding-inline-start:18px;font-size:12.5px;color:#4f5c68;line-height:1.9}
+  .need b{color:#22303d}
+  .note{margin-top:14px;padding:12px 16px;font-size:12.2px;color:#5d6a76;background:#fffdf8;
+    border:1px dashed #ded4bd;border-radius:12px;line-height:1.7}
+  .note b{color:#4a5058}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .pager a{text-decoration:none;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#33414d}
+  .pager a:hover{border-color:#c9c1ae}
+  .pager a.dis{opacity:.4;pointer-events:none}
+  .foot{margin-top:16px;font-size:11.8px;color:#7b8792;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/></svg></div>
+    <div>
+      <h1>بطاقة البند</h1>
+      <p class="sub">مهرجان الملك عبدالعزيز للإبل · بطاقة مستقلة لكل بند من بنود المشروع</p>
+    </div>
+  </div>
+  <div class="top-badges">
+    <span class="badge gold">ما ورد من العميل فقط</span>
+    <a class="badge nav" href="./index.html">الخريطة</a>
+    <a class="badge nav" href="./projects.html">فهرس المشاريع</a>
+    <a class="badge nav" href="./project.html?p=4">لوحة المشروع</a>
+  </div>
+</header>
+<div class="wrap">
+  <p class="crumb"><a href="./projects.html">فهرس المشاريع</a> / <a href="./project.html?p=4">لوحة مشروع 4</a> / <span id="crumbItem">البند</span></p>
+
+  <section class="card hero">
+    <div class="k" id="heroK">بند</div>
+    <h1 id="heroName">—</h1>
+    <div class="row">
+      <span class="pill" id="pSec">—</span>
+      <span class="pill" id="pUnit">الوحدة: عدد</span>
+      <span class="pill" id="pQty">—</span>
+      <span class="pill" id="pPrice">—</span>
+      <span class="pill" id="pMap">الموقع على الخريطة: <span class="await">بانتظار رصد الموقع</span></span>
+    </div>
+  </section>
+
+  <section class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card sec">
+      <h2>الشرح والتفاصيل</h2>
+      <p class="hint">وصف البند وتفاصيله كما يعطيها العميل.</p>
+      <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم يصل شرح لهذا البند؛ نص البند كما ورد في النموذج هو المذكور أعلاه فقط.</div></div>
+    </div>
+
+    <div class="card sec">
+      <h2>الحالة والتاريخ</h2>
+      <p class="hint">حالة تنفيذ البند وتاريخه.</p>
+      <div class="fields">
+        <div class="f"><span class="k">الحالة</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">التاريخ</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">المسؤول</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+      </div>
+    </div>
+
+    <div class="card sec">
+      <h2>الأعمال المجاورة</h2>
+      <p class="hint">البنود أو الأعمال المجاورة لهذا البند على الموقع.</p>
+      <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم تُحدد أي أعمال مجاورة، ولم تُستنتج من موقع أو قسم.</div></div>
+    </div>
+
+    <div class="card sec">
+      <h2>المكونات</h2>
+      <p class="hint">مكونات البند وتفاصيلها.</p>
+      <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم تصل قائمة مكونات هذا البند.</div></div>
+    </div>
+  </section>
+
+  <section class="card sec" style="margin-bottom:14px">
+    <h2>المقارنة المالية مع النسخ السابقة</h2>
+    <p class="hint">سعر هذا البند في النسخ السابقة والفرق المالي.</p>
+    <table class="cmp">
+      <thead><tr><th>البند</th><th style="width:32%">القيمة</th></tr></thead>
+      <tbody>
+        <tr><td>سعر البند في نموذج العميل</td><td class="num" id="cPrice">—</td></tr>
+        <tr><td>سعر البند في النسخة السابقة</td><td><span class="await">بانتظار بيانات العميل</span></td></tr>
+        <tr><td>الفرق المالي (القيمة والنسبة)</td><td><span class="await">بانتظار بيانات العميل</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:12px">
+      <b>ملاحظة:</b> النموذج المرسل لم يحدد إن كانت أسعاره لهذه النسخة أم للنسخة السابقة،
+      لذلك عُرض السعر على أنه «سعر البند في نموذج العميل» دون نسبته إلى نسخة، وبقيت المقارنة فارغة.
+    </div>
+  </section>
+
+  <div class="note">
+    <b>ما يحتاجه هذا البند من العميل:</b>
+    <ol class="need">
+      <li><b>الشرح والتفاصيل</b> و<b>المكونات</b>.</li>
+      <li><b>الحالة والتاريخ</b> و<b>المسؤول</b> عن البند.</li>
+      <li><b>الأعمال المجاورة</b> أو موقعه على الخريطة.</li>
+      <li><b>سعر البند في النسخة السابقة</b> لحساب الفرق المالي.</li>
+    </ol>
+  </div>
+
+  <div class="pager">
+    <a id="prevLink" href="./project.html?p=4">→ البند السابق</a>
+    <a href="./project.html?p=4">لوحة المشروع</a>
+    <a id="nextLink" href="./project.html?p=4">البند التالي ←</a>
+  </div>
+
+  <div class="foot">بطاقة بند — مهرجان الملك عبدالعزيز للإبل · المشروع 4: فك واستئجار الخيام الأوروبية</div>
+</div>
+<script>
+
+const PROJECT = 4;
+const PROJECT_NAME = 'فك واستئجار الخيام الأوروبية';
+const ITEMS = [
+{"no":1,"name":"خيمة التحكيم المبدئي – 10×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":25000},
+{"no":2,"name":"خيمة اللجنة الطبية (المختبر) – 25×40 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":45000},
+{"no":3,"name":"خيمة طعام رئيس التحكيم – 10×15 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":14000},
+{"no":4,"name":"خيمة اللجنة القانونية – 20×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":26000},
+{"no":5,"name":"خيمة طعام نائب رئيس التحكيم – 10×15 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":14000},
+{"no":6,"name":"خيمة اللجنة الإدارية – 10×15 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":16500},
+{"no":7,"name":"خيمة التحكيم النهائي 10×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":20000},
+{"no":8,"name":"المستشفى الميداني المقاس: 20م × 30م","sec":"صيانة الخيام الأوروبية","qty":1,"price":12000},
+{"no":9,"name":"خيمة لجنة الملاك بمواقف القرية المقاس: 20م × 20م","sec":"صيانة الخيام الأوروبية","qty":1,"price":8000},
+{"no":10,"name":"مركز فحص العبث بالدهناء المقاس: 20م × 20م","sec":"صيانة الخيام الأوروبية","qty":1,"price":8000},
+{"no":11,"name":"خيمة بمخيم اللجنة الإشرافية المقاس: 15م × 10م","sec":"صيانة الخيام الأوروبية","qty":1,"price":3000},
+{"no":12,"name":"القانونية القديمة المقاس: 5م × 5م","sec":"صيانة الخيام الأوروبية","qty":1,"price":2000},
+{"no":13,"name":"سكن النادي VIP – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":14,"name":"سكن النادي VIP – مطبخ","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":15,"name":"خيمة التحكيم المبدئي – لجان الميدان","sec":"تركيب الخيام القبيبية","qty":5,"price":2000},
+{"no":16,"name":"خيمة التحكيم المبدئي – خيمة قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":17,"name":"الهجيج – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":18,"name":"اللجنة القانونية – قهوجية / مصلى / صالتي طعام / مطبخ","sec":"تركيب الخيام القبيبية","qty":5,"price":2000},
+{"no":19,"name":"اللجنة القانونية – مظلة أمام الخيمة","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":20,"name":"رئيس التحكيم – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":21,"name":"رئيس التحكيم – حلاق / مغسلة","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
+{"no":22,"name":"نائب رئيس التحكيم – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":23,"name":"المسار 1 – مكاتب استقبال","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
+{"no":24,"name":"المسار 2 – مكاتب استقبال","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
+{"no":25,"name":"المسار 3 – مكاتب استقبال","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":26,"name":"خلف المستشفى – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":27,"name":"مخيم رئيس مجلس الإدارة – مظلة سيارات","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
+{"no":28,"name":"مخيم اللجنة الإشرافية – مطبخ","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
+{"no":29,"name":"التحكيم النهائي – لجنة الميدان","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":30,"name":"التحكيم النهائي – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
+{"no":31,"name":"المحمية – سكن عمال","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
+{"no":32,"name":"فحص الوبر – مكاتب تسجيل","sec":"تركيب الخيام القبيبية","qty":6,"price":2000},
+{"no":33,"name":"رئيس اتحاد الهجن – مطبخ / سكن عمال","sec":"تركيب الخيام القبيبية","qty":3,"price":2000},
+{"no":34,"name":"المضمار – لجنة الميدان","sec":"تركيب الخيام القبيبية","qty":6,"price":2000},
+{"no":35,"name":"زون K – خيمة 5×8م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":2000},
+{"no":36,"name":"القانونية القديمة – خيمة 5×8م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":2000},
+{"no":37,"name":"مخيم رئيس التحكيم – خيمة 10×20م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":12000},
+{"no":38,"name":"مخيم نائب رئيس التحكيم – خيمة 10×20م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":12000}
+];
+
+function fmt(n){ return Number(n).toLocaleString('en-US'); }
+
+const q = new URLSearchParams(location.search);
+const no = parseInt(q.get('i') || '0', 10);
+const it = ITEMS.find(x => x.no === no);
+
+if (!it){
+  document.getElementById('heroK').textContent = 'لم يتم تحديد بند';
+  document.getElementById('heroName').textContent = 'اختر بنداً من لوحة المشروع';
+} else {
+  document.title = 'البند ' + it.no + ' — ' + it.name;
+  document.getElementById('crumbItem').textContent = 'البند ' + it.no;
+  document.getElementById('heroK').textContent = 'البند ' + it.no + ' من ' + ITEMS.length + ' · مشروع ' + PROJECT + ' — ' + PROJECT_NAME;
+  document.getElementById('heroName').textContent = it.name;
+  document.getElementById('pSec').textContent = 'القسم: ' + it.sec;
+  document.getElementById('pQty').textContent = 'الكمية: ' + it.qty;
+  document.getElementById('pPrice').textContent = 'السعر: ' + fmt(it.price) + ' ر.س';
+  document.getElementById('cPrice').textContent = fmt(it.price) + ' ر.س';
+  const prev = ITEMS.find(x => x.no === it.no - 1);
+  const next = ITEMS.find(x => x.no === it.no + 1);
+  const pl = document.getElementById('prevLink'), nl = document.getElementById('nextLink');
+  if (prev){ pl.href = 'item.html?p=4&i=' + prev.no; pl.textContent = '→ البند ' + prev.no + ': ' + prev.name.slice(0, 34); }
+  else { pl.style.opacity = .4; pl.textContent = '→ هذا أول بند'; }
+  if (next){ nl.href = 'item.html?p=4&i=' + next.no; nl.textContent = 'البند ' + next.no + ': ' + next.name.slice(0, 34) + ' ←'; }
+  else { nl.style.opacity = .4; nl.textContent = 'هذا آخر بند ←'; }
+}
+
+</script>
+</body>
+</html>
