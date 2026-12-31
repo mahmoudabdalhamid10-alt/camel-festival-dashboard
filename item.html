@@ -139,7 +139,7 @@
       <div class="fields">
         <div class="f"><span class="k">الحالة</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
         <div class="f"><span class="k">التاريخ</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
-        <div class="f"><span class="k">المسؤول</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
+        <div class="f"><span class="k">المسؤول</span><span class="v"><b>الشعاع للخيام</b> <span class="src">— المقاول المسؤول عن المشروع (من العميل)</span></span></div>
       </div>
     </div>
 
@@ -177,7 +177,7 @@
     <b>ما يحتاجه هذا البند من العميل:</b>
     <ol class="need">
       <li><b>الشرح والتفاصيل</b> و<b>المكونات</b>.</li>
-      <li><b>الحالة والتاريخ</b> و<b>المسؤول</b> عن البند.</li>
+      <li><b>الحالة والتاريخ</b> الفعليان للبند.</li>
       <li><b>الأعمال المجاورة</b> أو موقعه على الخريطة.</li>
       <li><b>سعر البند في النسخة السابقة</b> لحساب الفرق المالي.</li>
     </ol>
@@ -261,6 +261,17 @@ if (!it){
   else { pl.style.opacity = .4; pl.textContent = '→ هذا أول بند'; }
   if (next){ nl.href = 'item.html?p=4&i=' + next.no; nl.textContent = 'البند ' + next.no + ': ' + next.name.slice(0, 34) + ' ←'; }
   else { nl.style.opacity = .4; nl.textContent = 'هذا آخر بند ←'; }
+}
+
+
+if (it){
+  fetch('pins4.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    const p=j.items[String(it.no)]; if(!p) return;
+    const C={confirmed:'مؤكد',approx:'تقريبي',unknown:'غير محدد'};
+    const el=document.getElementById('pMap');
+    if(p.area){ el.innerHTML='الموقع على الخريطة: <b>'+p.area+'</b> · درجة الثقة: <b>'+C[p.confidence]+'</b> · <a href="./map.html">الخريطة ←</a>'; }
+    else { el.innerHTML='الموقع على الخريطة: <span class="await">غير محدد — اسم البند لا يدل على مكان</span> · <a href="./map.html">الخريطة ←</a>'; }
+  }).catch(()=>{});
 }
 
 </script>
