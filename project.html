@@ -97,6 +97,8 @@
   .pager a.dis{opacity:.4;pointer-events:none}
   .foot{margin-top:16px;font-size:11.8px;color:#7b8792;text-align:center;line-height:1.8}
 </style>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -116,7 +118,7 @@
     <span class="badge gold">بيانات فعلية — مع أقسام بانتظار العميل</span>
     <a class="badge nav" href="./index.html">الخريطة</a>
     <a class="badge nav" href="./projects.html">فهرس المشاريع</a>
-    <a class="badge nav" href="./pin.html">إضافة المواقع</a>
+    <a class="badge nav" href="./map.html">الخريطة</a>
   </div>
 </header>
 
@@ -132,6 +134,35 @@
       <span class="pill" id="heroContractor">المقاول: <span class="await">بانتظار بيانات العميل</span></span>
     </div>
   </section>
+
+  <div id="kpiWrap" style="display:none">
+    <div class="kpi-row">
+      <div class="kpi navy"><div class="lab">الإجمالي قبل ضريبة القيمة المضافة</div><div class="val">265,500<small>ر.س</small></div><div class="sub">رقم العميل من نموذجه</div></div>
+      <div class="kpi"><div class="lab">ضريبة القيمة المضافة 15%</div><div class="val">39,825<small>ر.س</small></div><div class="sub">كما وردت في النموذج</div></div>
+      <div class="kpi"><div class="lab">الإجمالي شامل الضريبة</div><div class="val">305,325<small>ر.س</small></div><div class="sub">كما ورد في النموذج</div></div>
+      <div class="kpi"><div class="lab">بنود المشروع</div><div class="val">38<small>بنداً</small></div><div class="sub">في 4 أقسام</div></div>
+    </div>
+
+    <div class="grid2" style="margin:2px 0 14px">
+      <div class="card chart-card">
+        <div class="chart-title">إجمالي كل قسم</div>
+        <div class="chart-sub">من نموذج العميل قبل الضريبة — لم تُعد حسب الكميات</div>
+        <div class="bar-row"><div class="bar-label">الخيام الاوروبية بنظام الايجار <span style="color:#98a2ab">(7 بنود)</span></div><div class="bar-val">160,500 ر.س</div><div class="bar-track"><div class="bar-fill gold" style="width:100%"></div></div></div>
+        <div class="bar-row"><div class="bar-label">صيانة الخيام الأوروبية <span style="color:#98a2ab">(5 بنود)</span></div><div class="bar-val">33,000 ر.س</div><div class="bar-track"><div class="bar-fill gold" style="width:20.6%"></div></div></div>
+        <div class="bar-row"><div class="bar-label">تركيب الخيام القبيبية <span style="color:#98a2ab">(22 بنداً)</span></div><div class="bar-val">44,000 ر.س</div><div class="bar-track"><div class="bar-fill gold" style="width:27.4%"></div></div></div>
+        <div class="bar-row"><div class="bar-label">بيوت الشعر بنظام الإيجار <span style="color:#98a2ab">(4 بنود)</span></div><div class="bar-val">28,000 ر.س</div><div class="bar-track"><div class="bar-fill gold" style="width:17.4%"></div></div></div>
+        <div class="axis-note">مجموع الأقسام 265,500 ر.س = إجمالي النموذج.</div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-title">خريطة بنود المشروع</div>
+        <div class="chart-sub">38 بنداً على مخطط الموقع — 23 موقعاً مؤكداً و13 تقريبياً و2 غير محدد</div>
+        <a href="./map.html" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line)">
+          <img src="map.jpg" alt="مخطط موقع المهرجان" style="width:100%;height:190px;object-fit:cover;object-position:50% 42%;display:block">
+        </a>
+        <a href="./map.html" style="display:inline-block;margin-top:10px;font-weight:700;font-size:12.5px;text-decoration:none">فتح الخريطة التفاعلية ←</a>
+      </div>
+    </div>
+  </div>
 
   <section class="grid">
     <div class="card sec">
@@ -372,6 +403,7 @@ function renderSheet(){
       'قيمة العقد والتكلفة الفعلية والمنصرف لم تصل بعد.' +
     '</div>';
 
+  const kw = document.getElementById('kpiWrap'); if (kw) kw.style.display = 'block';
   const ct = document.getElementById('cmpThis');
   if (ct){ ct.textContent = fmt(SHEET4.totals.before); document.getElementById('cmpThisNote').textContent = 'من نموذج العميل — قبل الضريبة'; }
 
