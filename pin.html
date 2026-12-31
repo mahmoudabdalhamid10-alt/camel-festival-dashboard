@@ -468,6 +468,10 @@ function selectProject(no, focusPin){
     (placed(no) ? ' <span style="color:#15643d">(مرصود — اضغط على الصورة لنقله)</span>' : ' <span style="color:#a83224">(غير مرصود — اضغط على موقعه)</span>');
   delBtn.style.display = placed(no) ? 'inline-block' : 'none';
   renderList(); drawPins();
+  if (window.innerWidth <= 1000){
+    const mc = document.querySelector('.mapcard');
+    if (mc) mc.scrollIntoView({behavior:'smooth', block:'start'});
+  }
   if (placed(no) && focusPin){
     const p = pins[String(no)], d = dims();
     s = Math.max(s, Math.min(3, vp.clientWidth/(d.w*0.3)));
