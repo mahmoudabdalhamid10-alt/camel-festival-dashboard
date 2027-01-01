@@ -420,7 +420,8 @@ input[type=search]{min-width:230px}
   table.tbl.stack tr{border-bottom:1px solid var(--line);padding:10px 12px;position:relative}
   table.tbl.stack tr:last-child{border-bottom:0}
   table.tbl.stack td{border:0;padding:1px 0;font-size:12.6px}
-  table.tbl.stack td.idx{position:absolute;inset-inline-end:12px;top:9px;font-size:11.5px}
+  table.tbl.stack td.idx{position:static;width:auto;display:block;margin:0 0 1px;font-size:11.2px;color:var(--muted-2)}
+  table.tbl.stack td.idx::before{content:"بند "}
   table.tbl.stack td.td-go{padding-top:7px}
   table.tbl.stack tr[data-l], table.tbl.stack td[data-l]{display:block}
   table.tbl.stack td[data-l]::before{content:attr(data-l) " · ";color:var(--muted);font-size:11.4px}
