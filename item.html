@@ -3,284 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بطاقة البند — مهرجان الملك عبدالعزيز للإبل</title>
-<style>
-  :root{
-    --ink:#12202e; --muted:#65727f; --paper:#f4f1ea; --card:#ffffff;
-    --line:#e5ded1; --navy:#0c2438; --navy2:#16405c; --gold:#c9a227;
-    --green:#1f7a4d; --amber:#cf8a09; --red:#bf3b2c; --grey:#9aa3ab;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--paper); color:var(--ink);
-    font-family:"Segoe UI","Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
-    font-size:14px; line-height:1.55;
-  }
-  h1,h2,h3{margin:0;font-weight:700}
-  a{color:inherit}
-  .top{
-    background:linear-gradient(120deg,#0b2133 0%,#143a54 60%,#1b4a67 100%);
-    color:#fff; padding:16px 26px 18px; border-bottom:3px solid var(--gold);
-    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
-  }
-  .brand{display:flex; align-items:center; gap:14px}
-  .mark{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);
-    border:1px solid rgba(201,162,39,.55); display:grid;place-items:center; flex:0 0 auto}
-  .mark svg{width:26px;height:26px;display:block}
-  .top h1{font-size:20px;letter-spacing:.2px}
-  .top .sub{margin:2px 0 0;font-size:12.5px;color:#b9c9d6}
-  .top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .badge{font-size:11.5px;padding:5px 11px;border-radius:999px;text-decoration:none;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e8eef3}
-  .badge.gold{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.6);color:#f0d98a}
-  .badge.nav:hover{background:rgba(255,255,255,.2)}
-  .wrap{max-width:1420px;margin:0 auto;padding:18px 18px 40px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
-    box-shadow:0 1px 2px rgba(18,32,46,.04), 0 8px 24px -18px rgba(18,32,46,.35)}
-  .crumb{font-size:12px;color:var(--muted);margin:0 0 10px}
-  .crumb a{text-decoration:none;color:var(--navy2)}
-  .hero{padding:18px 20px 16px;margin-bottom:14px;border-right:5px solid var(--gold)}
-  .hero .k{font-size:12px;color:var(--muted);margin-bottom:4px}
-  .hero h1{font-size:22px;line-height:1.45}
-  .hero .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-  .pill{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#faf7f0;color:#3f4d59}
-  .tag{display:inline-block;font-size:12px;padding:4px 11px;border-radius:999px;font-weight:600}
-  .tag.yes{background:#e7f3ec;color:#15643d;border:1px solid #bfe0cd}
-  .tag.no{background:#fbeae7;color:#a83224;border:1px solid #f0c9c2}
-  .tag.ext{background:#e7f0f8;color:#1e5a86;border:1px solid #c2d8ea}
-  .grid{display:grid;grid-template-columns:1.45fr .85fr;gap:14px;margin-bottom:14px}
-  @media (max-width:1050px){.grid{grid-template-columns:1fr}}
-  .sec{padding:14px 16px 16px}
-  .sec h2{font-size:15px;margin-bottom:2px}
-  .sec .hint{font-size:12px;color:var(--muted);margin:0 0 12px}
-  .fields{display:grid;grid-template-columns:1fr;gap:8px}
-  .f{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid #f1ece1;font-size:13px}
-  .f:last-child{border-bottom:0}
-  .f .k{color:var(--muted);flex:0 0 auto}
-  .f .v{font-weight:600;text-align:left}
-  .await{display:inline-block;border:1px dashed #d9cfb4;background:#fdfbf3;color:#8a7a4f;
-    border-radius:8px;padding:3px 10px;font-size:11.8px;font-weight:600}
-  .awaitbig{border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:26px 18px;text-align:center}
-  .awaitbig .t{font-size:13.5px;color:#7d6d43;font-weight:700;margin-bottom:4px}
-  .awaitbig .s{font-size:12px;color:#9a8a5f}
-  table{width:100%;border-collapse:collapse}
-  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #efeade;vertical-align:middle}
-  thead th{background:#faf7f0;font-size:12px;color:#5d6a76;font-weight:700;border-bottom:1px solid var(--line)}
-  .costs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media (max-width:760px){.costs{grid-template-columns:1fr}}
-  .cost{padding:14px 16px;border-right:4px solid var(--grey)}
-  .cost .lab{font-size:12px;color:var(--muted)}
-  .cost .val{font-size:26px;font-weight:700;color:#9aa3ab;margin:4px 0 6px}
-  .cmp td.c{font-variant-numeric:tabular-nums}
-  .chartbox{margin-top:12px;border:1px dashed #d9cfb4;background:#fdfbf3;border-radius:12px;padding:22px;text-align:center;color:#8a7a4f;font-size:12.5px}
-  .secrow td{background:#f6f2e8;font-weight:700;font-size:12.5px;color:#33414d}
-  .subrow td{background:#fffdf3;font-weight:700;font-size:12.5px;color:#2c3a47;border-bottom:2px solid #ecdfae}
-  .seccount{font-weight:400;color:var(--muted);font-size:11.5px}
-  .totbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media (max-width:760px){.totbox{grid-template-columns:1fr}}
-  .tot{padding:14px 16px;border-right:4px solid var(--gold);background:#fff}
-  .tot .lab{font-size:12px;color:var(--muted)}
-  .tot .val{font-size:24px;font-weight:700;margin:3px 0 2px}
-  .tot .val small{font-size:12px;color:var(--muted);font-weight:600;margin-inline-start:4px}
-  .need{margin:0;padding-inline-start:18px;font-size:12.5px;color:#4f5c68;line-height:1.9}
-  .need b{color:#22303d}
-  .note{margin-top:14px;padding:12px 16px;font-size:12.2px;color:#5d6a76;background:#fffdf8;
-    border:1px dashed #ded4bd;border-radius:12px;line-height:1.7}
-  .note b{color:#4a5058}
-  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
-  .pager a{text-decoration:none;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#33414d}
-  .pager a:hover{border-color:#c9c1ae}
-  .pager a.dis{opacity:.4;pointer-events:none}
-  .foot{margin-top:16px;font-size:11.8px;color:#7b8792;text-align:center;line-height:1.8}
-</style>
+<meta name="theme-color" content="#0c2438">
+<title>بطاقة بند — مهرجان الملك عبدالعزيز للإبل</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/></svg></div>
-    <div>
-      <h1>بطاقة البند</h1>
-      <p class="sub" id="topSub">مهرجان الملك عبدالعزيز للإبل · بطاقة مستقلة لكل بند من بنود المشروع</p>
-    </div>
-  </div>
-  <div class="top-badges">
-    <span class="badge gold">ما ورد من العميل فقط</span>
-    <a class="badge nav" href="./index.html">النظرة العامة</a>
-    <a class="badge nav" href="./projects.html">فهرس المشاريع</a>
-    <a class="badge nav" href="./project.html?p=4">لوحة المشروع</a>
-  </div>
-</header>
-<div class="wrap">
-  <p class="crumb"><a href="./projects.html">فهرس المشاريع</a> / <a href="./project.html?p=4">لوحة مشروع 4</a> / <span id="crumbItem">البند</span></p>
 
-  <section class="card hero">
-    <div class="k" id="heroK">بند</div>
-    <h1 id="heroName">—</h1>
-    <div class="row">
-      <span class="pill" id="pSec">—</span>
-      <span class="pill" id="pUnit">الوحدة: عدد</span>
-      <span class="pill" id="pQty">—</span>
-      <span class="pill" id="pPrice">—</span>
-      <span class="pill" id="pMap">الموقع على الخريطة: <span class="await">بانتظار رصد الموقع</span></span>
-    </div>
-  </section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 17l4.2-5.6"/><circle cx="12" cy="17" r="1.4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.1"/><circle cx="4" cy="12" r="1.1"/><circle cx="4" cy="18" r="1.1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M5.5 19c0-6.2 3-11 6.5-14 3.5 3 6.5 7.8 6.5 14"/><path d="M12 5.2V19"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14.5l2 2 4-4"/></symbol>
+<symbol id="i-docx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
+<symbol id="i-extend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><path d="M12 8v4.5l3 1.8"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></symbol>
+<symbol id="i-sum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h3M13 12h3M8 16h8"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.6 2.5c-.7.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5"/><rect x="12.5" y="8.5" width="3" height="8.5"/><rect x="17" y="5.5" width="2.5" height="11.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13h10v7.5H7z"/></symbol>
+</defs></svg>
 
-  <section class="card sec" style="margin-bottom:14px">
-    <h2>الأعمال داخل هذا البند</h2>
-    <p class="hint">الأعمال المكوّنة للبند، ووصف كل عمل وحالته والمنفّذ. المشروع مكتمل بحسب العميل، فحالة كل عمل «مكتمل».</p>
-    <table class="cmp">
-      <thead><tr><th style="width:30%">العمل</th><th>الوصف</th><th style="width:13%">الحالة</th><th style="width:17%">المنفّذ</th></tr></thead>
-      <tbody id="worksBody">
-        <tr>
-          <td id="wName">—</td>
-          <td>نص البند كما ورد في نموذج العميل. لم تصل تفاصيل إضافية عن الأعمال الداخلية لهذا البند، فلم تُضف أعمال من عند النظام.</td>
-          <td><span class="tag yes">مكتمل</span></td>
-          <td>الشعاع للخيام</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="note" style="margin-top:10px">
-      <b>ملاحظة:</b> حالة «مكتمل» من العميل على مستوى المشروع كله، وليست حالة رصد لكل عمل على حدة.
-      وقائمة الأعمال الداخلية للبند لم تصل بعد؛ يُعرض البند كعمل واحد حتى تصل تفصيلاته.
-    </div>
-  </section>
+<header class="cover"><div class="cover-in">
+<div class="cover-brand"><span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M5.5 19c0-6.2 3-11 6.5-14 3.5 3 6.5 7.8 6.5 14"/><path d="M12 5.2V19"/><path d="M9.4 19l2.6-4 2.6 4"/></svg></span><div>
+<div class="cover-org">مهرجان الملك عبدالعزيز للإبل</div>
+<div class="cover-sub"><span class="chip gold">النسخة الحادية عشر</span><span class="chip">لوحة متابعة المشاريع والتكاليف</span></div>
+</div></div>
+<div class="cover-right"><div class="cover-fact"><div class="k">المحفظة</div><div class="v">33 مشروعاً في 6 أنواع</div></div><div class="cover-fact"><div class="k">الأرقام</div><div class="v">من ملفات العميل — بدون أي رقم مُقدَّر</div></div></div>
+</div></header>
+<div class="projbar" id="projbar"><div class="projbar-in"><div class="pn"><span>المشروع 4</span>مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان</div><div class="pm"><div><div class="k">المقاول</div><div class="v">الشعاع للخيام</div></div><div><div class="k">بنود الحزمة</div><div class="v">38 بنداً في 4 أقسام</div></div></div></div></div>
+<nav class="nav"><div class="nav-in">
+<a href="./index.html"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span>النظرة العامة</span></a>
+<a href="./projects.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>المشاريع</span></a>
+<a href="./map.html"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>الخريطة</span></a>
+<a href="./project.html?p=4" class="on"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg><span>المشروع 4</span></a>
+</div></nav>
 
-  <section class="grid" style="grid-template-columns:1fr 1fr">
-    <div class="card sec">
-      <h2>التكلفة</h2>
-      <p class="hint">سعر البند من نموذج العميل، والتكلفة الفعلية والمنصرف.</p>
-      <div class="fields">
-        <div class="f"><span class="k">سعر البند (نموذج العميل)</span><span class="v"><b id="costPrice">—</b></span></div>
-        <div class="f"><span class="k">التكلفة الفعلية</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
-        <div class="f"><span class="k">المنصرف</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div>
-      </div>
-    </div>
-
-    <div class="card sec">
-      <h2>موقعه من إجمالي الحزمة والنسخة السابقة</h2>
-      <p class="hint">إجمالي هذه الحزمة قبل الضريبة 265,500 ر.س، والمقارنة مع النسخة السابقة على مستوى الحزمة.</p>
-      <div class="fields">
-        <div class="f"><span class="k">إجمالي الحزمة (قبل الضريبة)</span><span class="v"><b>265,500 ر.س</b> <span class="src">— رقم العميل</span></span></div>
-        <div class="f"><span class="k">نسبة هذا البند من الإجمالي</span><span class="v"><b id="shareVal">—</b> <span class="src">— مجموع أسعار البنود = إجمالي النموذج</span></span></div>
-        <div class="f"><span class="k">مقارنة النسخة السابقة</span><span class="v">على مستوى الحزمة في <a href="./project.html?p=4">لوحة المشروع</a></span></div>
-      </div>
-    </div>
-
-    <div class="card sec">
-      <h2>الأعمال المجاورة</h2>
-      <p class="hint">البنود أو الأعمال المجاورة لهذا البند على الموقع.</p>
-      <div class="awaitbig"><div class="t">بانتظار بيانات العميل</div><div class="s">لم تُحدد أي أعمال مجاورة، ولم تُستنتج من موقع أو قسم.</div></div>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>ما يحتاجه هذا البند من العميل:</b>
-    <ol class="need">
-      <li><b>تفاصيل الأعمال الداخلية</b> للبند، إن كانت له أعمال متعددة.</li>
-      <li><b>الأعمال المجاورة</b> للبند.</li>
-      <li><b>التكلفة الفعلية والمنصرف</b>، وإجمالي النسخة السابقة للمقارنة.</li>
-    </ol>
-  </div>
-
-  <div class="pager">
-    <a id="prevLink" href="./project.html?p=4">→ البند السابق</a>
-    <a href="./project.html?p=4">لوحة المشروع</a>
-    <a id="nextLink" href="./project.html?p=4">البند التالي ←</a>
-  </div>
-
-  <div class="foot">بطاقة بند — مهرجان الملك عبدالعزيز للإبل · المشروع 4: فك واستئجار الخيام الأوروبية</div>
+<div class="page">
+<p class="crumb"><a href="./projects.html">فهرس المشاريع</a><span class="sep">/</span><a href="./project.html?p=4">لوحة مشروع 4</a><span class="sep">/</span><span id="crumbItem">بطاقة البند</span></p>
+<div class="report">
+<div class="rep-top"><div class="rk">بطاقة بند · المشروع 4 · نموذج العميل</div><h1 id="rName">—</h1><div class="rp">مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان · المقاول: الشعاع للخيام</div><div class="badge-no"><div class="k">رقم البند</div><div class="v" id="rNo">—</div></div></div>
+<div class="rep-body">
+<div class="rep-meta"><div class="m"><div class="k">القسم</div><div class="v" id="mSec">—</div></div><div class="m"><div class="k">الوحدة</div><div class="v" id="mUnit">—</div></div><div class="m"><div class="k">الكمية</div><div class="v" id="mQty">—</div></div><div class="m"><div class="k">سعر البند</div><div class="v" id="mPrice">—</div></div></div>
+<div class="rep-sec"><h2><span class="sn">1</span>الأعمال داخل هذا البند<span class="hx">المشروع مكتمل بحسب العميل</span></h2><div class="tblwrap"><table class="tbl stack"><thead><tr><th style="width:34%">العمل</th><th>الوصف</th><th style="width:14%">الحالة</th><th style="width:18%">المنفّذ</th></tr></thead><tbody><tr><td data-l="العمل"><div class="nm" id="wName">—</div></td><td class="ty" data-l="الوصف">نص البند كما ورد في نموذج العميل. لم تصل تفاصيل إضافية عن الأعمال الداخلية لهذا البند، فلم تُضف أعمال من عند النظام.</td><td data-l="الحالة"><span class="tag done">مكتمل</span></td><td data-l="المنفّذ">الشعاع للخيام</td></tr></tbody></table></div><div class="note" style="margin-top:10px">حالة «مكتمل» من العميل على مستوى المشروع كله، وليست رصداً لكل عمل على حدة. وقائمة الأعمال الداخلية للبند لم تصل بعد، فيُعرض البند كعمل واحد حتى تصل تفصيلاته.</div></div>
+<div class="rep-grid2">
+<div class="rep-sec"><h2><span class="sn">2</span>التكلفة</h2><div class="kv"><div class="r"><span class="k">سعر البند (نموذج العميل)</span><span class="v" id="cPrice">—</span></div><div class="r"><span class="k">التكلفة الفعلية</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div><div class="r"><span class="k">المنصرف</span><span class="v"><span class="await">بانتظار بيانات العميل</span></span></div></div></div>
+<div class="rep-sec"><h2><span class="sn">3</span>الموقع على المخطط</h2><div id="locBox"><div class="empty-state"><div class="et">جارٍ تحميل الموقع…</div></div></div></div>
 </div>
+<div class="rep-sec"><h2><span class="sn">4</span>موقعه من إجمالي الحزمة</h2><div class="kv"><div class="r"><span class="k">إجمالي الحزمة (قبل الضريبة)</span><span class="v">265,500 ر.س <span class="src">— رقم العميل</span></span></div><div class="r"><span class="k">نسبة هذا البند من الإجمالي</span><span class="v" id="shareVal">—</span></div><div class="r"><span class="k">مقارنة النسخة السابقة</span><span class="v">على مستوى الحزمة في <a href="./project.html?p=4">لوحة المشروع</a> <span class="src">— لم تصل أرقام النسخة السابقة</span></span></div></div><div class="sharebar"><i id="shareBar" style="width:0%"></i></div></div>
+<div class="rep-sec"><h2><span class="sn">5</span>ما يحتاجه هذا البند من العميل</h2><div class="note" style="border-style:solid;background:#fffdf8"><ol><li><b>تفاصيل الأعمال الداخلية</b> للبند، إن كانت له أعمال متعددة.</li><li><b>الأعمال المجاورة</b> للبند على الموقع، إن كانت معروفة.</li><li><b>التكلفة الفعلية والمنصرف</b>، وإجمالي النسخة السابقة للمقارنة.</li></ol></div></div>
+<div class="pager" style="justify-content:space-between"><a id="prevLink" href="./project.html?p=4">→ البند السابق</a><button class="btn" onclick="window.print()"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>طباعة البطاقة</button><a href="./project.html?p=4">لوحة المشروع</a><a id="nextLink" href="./project.html?p=4">البند التالي ←</a></div>
+</div></div>
+<div class="foot">مهرجان الملك عبدالعزيز للإبل · بطاقة بند · كل الأرقام من ملفات العميل، وما لم يصل معلَّم بأنه بانتظار بيانات العميل.<br>لا تُعرض أي أرقام أو مواقع أو حالات مُقدَّرة من عند النظام.</div>
+</div>
+
 <script>
-
-const PROJECT = 4;
-const PROJECT_NAME = 'مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان';
-const PROJECT_SHORT = 'فك واستئجار الخيام الأوروبية';
-const ITEMS = [
-{"no":1,"name":"خيمة التحكيم المبدئي – 10×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":25000},
-{"no":2,"name":"خيمة اللجنة الطبية (المختبر) – 25×40 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":45000},
-{"no":3,"name":"خيمة طعام رئيس التحكيم – 10×15 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":14000},
-{"no":4,"name":"خيمة اللجنة القانونية – 20×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":26000},
-{"no":5,"name":"خيمة طعام نائب رئيس التحكيم – 10×15 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":14000},
-{"no":6,"name":"خيمة اللجنة الإدارية – 10×15 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":16500},
-{"no":7,"name":"خيمة التحكيم النهائي 10×20 م","sec":"الخيام الاوروبية بنظام الايجار","qty":1,"price":20000},
-{"no":8,"name":"المستشفى الميداني المقاس: 20م × 30م","sec":"صيانة الخيام الأوروبية","qty":1,"price":12000},
-{"no":9,"name":"خيمة لجنة الملاك بمواقف القرية المقاس: 20م × 20م","sec":"صيانة الخيام الأوروبية","qty":1,"price":8000},
-{"no":10,"name":"مركز فحص العبث بالدهناء المقاس: 20م × 20م","sec":"صيانة الخيام الأوروبية","qty":1,"price":8000},
-{"no":11,"name":"خيمة بمخيم اللجنة الإشرافية المقاس: 15م × 10م","sec":"صيانة الخيام الأوروبية","qty":1,"price":3000},
-{"no":12,"name":"القانونية القديمة المقاس: 5م × 5م","sec":"صيانة الخيام الأوروبية","qty":1,"price":2000},
-{"no":13,"name":"سكن النادي VIP – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":14,"name":"سكن النادي VIP – مطبخ","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":15,"name":"خيمة التحكيم المبدئي – لجان الميدان","sec":"تركيب الخيام القبيبية","qty":5,"price":2000},
-{"no":16,"name":"خيمة التحكيم المبدئي – خيمة قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":17,"name":"الهجيج – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":18,"name":"اللجنة القانونية – قهوجية / مصلى / صالتي طعام / مطبخ","sec":"تركيب الخيام القبيبية","qty":5,"price":2000},
-{"no":19,"name":"اللجنة القانونية – مظلة أمام الخيمة","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":20,"name":"رئيس التحكيم – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":21,"name":"رئيس التحكيم – حلاق / مغسلة","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
-{"no":22,"name":"نائب رئيس التحكيم – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":23,"name":"المسار 1 – مكاتب استقبال","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
-{"no":24,"name":"المسار 2 – مكاتب استقبال","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
-{"no":25,"name":"المسار 3 – مكاتب استقبال","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":26,"name":"خلف المستشفى – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":27,"name":"مخيم رئيس مجلس الإدارة – مظلة سيارات","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
-{"no":28,"name":"مخيم اللجنة الإشرافية – مطبخ","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
-{"no":29,"name":"التحكيم النهائي – لجنة الميدان","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":30,"name":"التحكيم النهائي – قهوجية","sec":"تركيب الخيام القبيبية","qty":1,"price":2000},
-{"no":31,"name":"المحمية – سكن عمال","sec":"تركيب الخيام القبيبية","qty":2,"price":2000},
-{"no":32,"name":"فحص الوبر – مكاتب تسجيل","sec":"تركيب الخيام القبيبية","qty":6,"price":2000},
-{"no":33,"name":"رئيس اتحاد الهجن – مطبخ / سكن عمال","sec":"تركيب الخيام القبيبية","qty":3,"price":2000},
-{"no":34,"name":"المضمار – لجنة الميدان","sec":"تركيب الخيام القبيبية","qty":6,"price":2000},
-{"no":35,"name":"زون K – خيمة 5×8م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":2000},
-{"no":36,"name":"القانونية القديمة – خيمة 5×8م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":2000},
-{"no":37,"name":"مخيم رئيس التحكيم – خيمة 10×20م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":12000},
-{"no":38,"name":"مخيم نائب رئيس التحكيم – خيمة 10×20م أبيض","sec":"بيوت الشعر بنظام الإيجار","qty":1,"price":12000}
-];
-
-function fmt(n){ return Number(n).toLocaleString('en-US'); }
-
-const q = new URLSearchParams(location.search);
-const no = parseInt(q.get('i') || '0', 10);
-const it = ITEMS.find(x => x.no === no);
+const ITEMS = [{"no": 1, "name": "خيمة التحكيم المبدئي – 10×20 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 25000}, {"no": 2, "name": "خيمة اللجنة الطبية (المختبر) – 25×40 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 45000}, {"no": 3, "name": "خيمة طعام رئيس التحكيم – 10×15 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 14000}, {"no": 4, "name": "خيمة اللجنة القانونية – 20×20 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 26000}, {"no": 5, "name": "خيمة طعام نائب رئيس التحكيم – 10×15 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 14000}, {"no": 6, "name": "خيمة اللجنة الإدارية – 10×15 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 16500}, {"no": 7, "name": "خيمة التحكيم النهائي 10×20 م", "sec": "الخيام الاوروبية بنظام الايجار", "unit": "عدد", "qty": 1, "price": 20000}, {"no": 8, "name": "المستشفى الميداني المقاس: 20م × 30م", "sec": "صيانة الخيام الأوروبية", "unit": "عدد", "qty": 1, "price": 12000}, {"no": 9, "name": "خيمة لجنة الملاك بمواقف القرية المقاس: 20م × 20م", "sec": "صيانة الخيام الأوروبية", "unit": "عدد", "qty": 1, "price": 8000}, {"no": 10, "name": "مركز فحص العبث بالدهناء المقاس: 20م × 20م", "sec": "صيانة الخيام الأوروبية", "unit": "عدد", "qty": 1, "price": 8000}, {"no": 11, "name": "خيمة بمخيم اللجنة الإشرافية المقاس: 15م × 10م", "sec": "صيانة الخيام الأوروبية", "unit": "عدد", "qty": 1, "price": 3000}, {"no": 12, "name": "القانونية القديمة المقاس: 5م × 5م", "sec": "صيانة الخيام الأوروبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 13, "name": "سكن النادي VIP – قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 14, "name": "سكن النادي VIP – مطبخ", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 15, "name": "خيمة التحكيم المبدئي – لجان الميدان", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 5, "price": 2000}, {"no": 16, "name": "خيمة التحكيم المبدئي – خيمة قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 17, "name": "الهجيج – قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 18, "name": "اللجنة القانونية – قهوجية / مصلى / صالتي طعام / مطبخ", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 5, "price": 2000}, {"no": 19, "name": "اللجنة القانونية – مظلة أمام الخيمة", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 20, "name": "رئيس التحكيم – قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 21, "name": "رئيس التحكيم – حلاق / مغسلة", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 2, "price": 2000}, {"no": 22, "name": "نائب رئيس التحكيم – قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 23, "name": "المسار 1 – مكاتب استقبال", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 2, "price": 2000}, {"no": 24, "name": "المسار 2 – مكاتب استقبال", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 2, "price": 2000}, {"no": 25, "name": "المسار 3 – مكاتب استقبال", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 26, "name": "خلف المستشفى – قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 27, "name": "مخيم رئيس مجلس الإدارة – مظلة سيارات", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 2, "price": 2000}, {"no": 28, "name": "مخيم اللجنة الإشرافية – مطبخ", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 2, "price": 2000}, {"no": 29, "name": "التحكيم النهائي – لجنة الميدان", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 30, "name": "التحكيم النهائي – قهوجية", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 31, "name": "المحمية – سكن عمال", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 2, "price": 2000}, {"no": 32, "name": "فحص الوبر – مكاتب تسجيل", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 6, "price": 2000}, {"no": 33, "name": "رئيس اتحاد الهجن – مطبخ / سكن عمال", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 3, "price": 2000}, {"no": 34, "name": "المضمار – لجنة الميدان", "sec": "تركيب الخيام القبيبية", "unit": "عدد", "qty": 6, "price": 2000}, {"no": 35, "name": "زون K – خيمة 5×8م أبيض", "sec": "بيوت الشعر بنظام الإيجار", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 36, "name": "القانونية القديمة – خيمة 5×8م أبيض", "sec": "بيوت الشعر بنظام الإيجار", "unit": "عدد", "qty": 1, "price": 2000}, {"no": 37, "name": "مخيم رئيس التحكيم – خيمة 10×20م أبيض", "sec": "بيوت الشعر بنظام الإيجار", "unit": "عدد", "qty": 1, "price": 12000}, {"no": 38, "name": "مخيم نائب رئيس التحكيم – خيمة 10×20م أبيض", "sec": "بيوت الشعر بنظام الإيجار", "unit": "عدد", "qty": 1, "price": 12000}];
+const TOTAL = 265500;
+const PLAN_W = 1985, PLAN_H = 3575;
+const CONF = {confirmed:"مؤكد", approx:"تقريبي", unknown:"غير محدد"};
+const CONFCLS = {confirmed:"c", approx:"a", unknown:"u"};
+function fmt(n){ return Number(n).toLocaleString("en-US"); }
+const no = parseInt(new URLSearchParams(location.search).get("i") || "0", 10);
+const it = ITEMS.filter(function(x){ return x.no === no; })[0];
 
 if (!it){
-  document.getElementById('heroK').textContent = 'لم يتم تحديد بند';
-  document.getElementById('heroName').textContent = 'اختر بنداً من لوحة المشروع';
+  document.getElementById("rName").textContent = "اختر بنداً من لوحة المشروع";
+  document.getElementById("locBox").innerHTML =
+    '<div class="empty-state"><div class="et">لم يتم تحديد بند</div><div class="es">افتح البطاقة من لوحة المشروع.</div></div>';
 } else {
-  document.title = 'البند ' + it.no + ' — ' + it.name + ' · ' + PROJECT_NAME;
-  document.getElementById('crumbItem').textContent = 'البند ' + it.no;
-  document.getElementById('heroK').textContent = 'البند ' + it.no + ' من ' + ITEMS.length + ' · ' + PROJECT_NAME;
-  const tsub = document.getElementById('topSub'); if (tsub) tsub.textContent = PROJECT_NAME;
-  document.getElementById('heroName').textContent = it.name;
-  document.getElementById('pSec').textContent = 'القسم: ' + it.sec;
-  document.getElementById('pQty').textContent = 'الكمية: ' + it.qty;
-  document.getElementById('pPrice').textContent = 'السعر: ' + fmt(it.price) + ' ر.س';
-  const cp = document.getElementById('cPrice'); if (cp) cp.textContent = fmt(it.price) + ' ر.س';
-  const wn = document.getElementById('wName'); if (wn) wn.textContent = it.name;
-  const cpp = document.getElementById('costPrice'); if (cpp) cpp.textContent = fmt(it.price) + ' ر.س';
-  const sh = document.getElementById('shareVal'); if (sh) sh.textContent = (it.price/265500*100).toFixed(1) + '%';
-  const prev = ITEMS.find(x => x.no === it.no - 1);
-  const next = ITEMS.find(x => x.no === it.no + 1);
-  const pl = document.getElementById('prevLink'), nl = document.getElementById('nextLink');
-  if (prev){ pl.href = 'item.html?p=4&i=' + prev.no; pl.textContent = '→ البند ' + prev.no + ': ' + prev.name.slice(0, 34); }
-  else { pl.style.opacity = .4; pl.textContent = '→ هذا أول بند'; }
-  if (next){ nl.href = 'item.html?p=4&i=' + next.no; nl.textContent = 'البند ' + next.no + ': ' + next.name.slice(0, 34) + ' ←'; }
-  else { nl.style.opacity = .4; nl.textContent = 'هذا آخر بند ←'; }
+  document.title = "البند " + it.no + " — " + it.name;
+  document.getElementById("crumbItem").textContent = "البند " + it.no;
+  document.getElementById("rName").textContent = it.name;
+  document.getElementById("rNo").textContent = it.no;
+  document.getElementById("mSec").textContent = it.sec;
+  document.getElementById("mUnit").textContent = it.unit || "عدد";
+  document.getElementById("mQty").textContent = it.qty;
+  document.getElementById("mPrice").textContent = fmt(it.price) + " ر.س";
+  document.getElementById("cPrice").textContent = fmt(it.price) + " ر.س";
+  document.getElementById("wName").textContent = it.name;
+  const sh = 100 * it.price / TOTAL;
+  document.getElementById("shareVal").innerHTML = "<b>" + sh.toFixed(1) + "%</b> <span class=\"src\">— سعر البند ÷ إجمالي النموذج</span>";
+  document.getElementById("shareBar").style.width = Math.max(sh, 0.8).toFixed(1) + "%";
+  const prev = ITEMS.filter(function(x){ return x.no === it.no - 1; })[0];
+  const next = ITEMS.filter(function(x){ return x.no === it.no + 1; })[0];
+  const pl = document.getElementById("prevLink"), nl = document.getElementById("nextLink");
+  if (prev){ pl.href = "item.html?p=4&i=" + prev.no; pl.textContent = "→ البند " + prev.no + ": " + prev.name.slice(0, 30); }
+  else { pl.style.opacity = .42; pl.textContent = "→ هذا أول بند"; }
+  if (next){ nl.href = "item.html?p=4&i=" + next.no; nl.textContent = "البند " + next.no + ": " + next.name.slice(0, 30) + " ←"; }
+  else { nl.style.opacity = .42; nl.textContent = "هذا آخر بند ←"; }
+
+  fetch("pins4.json?ts=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
+    const p = j.items[String(it.no)];
+    const box = document.getElementById("locBox");
+    if (!p){ box.innerHTML = '<div class="empty-state"><div class="et">الموقع غير محدد</div>' +
+      '<div class="es">لا يوجد سجل موقع لهذا البند.</div></div>'; return; }
+    let html = "";
+    if (p.confidence !== "unknown" && p.x != null){
+      html += '<div class="minimap" id="mm"><img src="map.jpg" alt="مقطع من مخطط الموقع عند موقع البند">' +
+              '<div class="mp"><div class="d">' + p.no + '</div></div>' +
+              '<div class="cap">' + (p.area || "موقع تقريبي") + '</div></div>';
+    } else {
+      html += '<div class="empty-state"><div class="et">لا يوجد ما يحدد موقع هذا البند</div>' +
+              '<div class="es">اسم البند لا يدل على مكان في مفتاح المخطط، فلم يُرصد بموقع.</div></div>';
+    }
+    html += '<div class="kv" style="margin-top:10px">' +
+      '<div class="r"><span class="k">المنطقة على المخطط</span><span class="v">' + (p.area || "غير محدد") + '</span></div>' +
+      '<div class="r"><span class="k">درجة الثقة</span><span class="v"><span class="conf ' + CONFCLS[p.confidence] + '">' + CONF[p.confidence] + '</span></span></div>' +
+      '<div class="r"><span class="k">على الخريطة</span><span class="v"><a href="map.html?i=' + p.no + '">عرض البند على الخريطة ←</a></span></div>' +
+      '</div><div class="note" style="margin-top:8px">' + p.why + '</div>';
+    box.innerHTML = html;
+    const mm = document.getElementById("mm");
+    if (mm){
+      const img = mm.querySelector("img");
+      const Z = 4.2;
+      function place(){
+        const cw = mm.clientWidth, ch = mm.clientHeight;
+        const iw = Z * cw, ih = iw * (PLAN_H / PLAN_W);
+        img.style.width = iw + "px";
+        img.style.left = (cw / 2 - p.x * iw) + "px";
+        img.style.top = (ch / 2 - p.y * ih) + "px";
+      }
+      if (img.complete) place(); else img.addEventListener("load", place);
+      window.addEventListener("resize", place);
+    }
+  }).catch(function(){
+    document.getElementById("locBox").innerHTML =
+      '<div class="empty-state"><div class="et">تعذر تحميل بيانات الموقع</div></div>';
+  });
 }
-
-
-if (it){
-  fetch('pins4.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
-    const p=j.items[String(it.no)]; if(!p) return;
-    const C={confirmed:'مؤكد',approx:'تقريبي',unknown:'غير محدد'};
-    const el=document.getElementById('pMap');
-    if(p.area){ el.innerHTML='الموقع على الخريطة: <b>'+p.area+'</b> · درجة الثقة: <b>'+C[p.confidence]+'</b> · <a href="./map.html">الخريطة ←</a>'; }
-    else { el.innerHTML='الموقع على الخريطة: <span class="await">غير محدد — اسم البند لا يدل على مكان</span> · <a href="./map.html">الخريطة ←</a>'; }
-  }).catch(()=>{});
-}
-
 </script>
-</body>
-</html>
+
+</body></html>
