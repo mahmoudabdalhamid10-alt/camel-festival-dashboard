@@ -214,6 +214,9 @@ tr.subrow td{background:#fffdf4;font-weight:700;font-size:12.4px;color:#2c3a47;b
 .conf.c{background:var(--green-soft);border-color:#b9dfc7;color:var(--green)}
 .conf.a{background:var(--amber-soft);border-color:#ecd39a;color:#8a5a05}
 .conf.u{background:var(--grey-soft);border-color:#dcdcdc;color:#6d6d6d}
+.na{color:var(--muted-2);font-weight:600}
+.kpi .val .na{font-size:24px;color:#8d98a2}
+.legendline{font-size:11.6px;color:var(--muted);margin:0 0 12px;line-height:1.7}
 .await{display:inline-block;border:1px dashed #d9cfb4;background:#fdfbf3;color:#8a7a4f;border-radius:8px;padding:2px 10px;font-size:11.6px;font-weight:600}
 .src{color:var(--muted-2);font-size:11px;font-weight:400}
 
