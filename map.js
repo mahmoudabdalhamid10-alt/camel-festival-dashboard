@@ -50,7 +50,7 @@
     zoomWrap.innerHTML =
       '<button class="zbtn" data-z="in" title="تكبير">+</button>' +
       '<button class="zbtn" data-z="out" title="تصغير">−</button>' +
-      '<button class="zbtn" data-z="fit" title="ملاءمة">⤢</button>';
+      '<button class="zbtn" data-z="fit" title="ملاءمة" style="width:auto;padding:0 10px;font-size:11.5px">ملاءمة</button>';
     tools.appendChild(zoomWrap);
     var countsEl = el('div', 'map-counts');
     countsEl.innerHTML =
