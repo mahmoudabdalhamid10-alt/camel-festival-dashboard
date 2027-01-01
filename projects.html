@@ -3,463 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المشاريع الفعلية — مهرجان الملك عبدالعزيز للإبل</title>
-<style>
-  :root{
-    --ink:#12202e; --muted:#65727f; --paper:#f4f1ea; --card:#ffffff;
-    --line:#e5ded1; --navy:#0c2438; --navy2:#16405c; --gold:#c9a227;
-    --green:#1f7a4d; --amber:#cf8a09; --red:#bf3b2c; --grey:#9aa3ab;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--paper); color:var(--ink);
-    font-family:"Segoe UI","Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
-    font-size:14px; line-height:1.55;
-  }
-  h1,h2,h3{margin:0;font-weight:700}
-  a{color:inherit}
-  .top{
-    background:linear-gradient(120deg,#0b2133 0%,#143a54 60%,#1b4a67 100%);
-    color:#fff; padding:16px 26px 18px; border-bottom:3px solid var(--gold);
-    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
-  }
-  .brand{display:flex; align-items:center; gap:14px}
-  .mark{
-    width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);
-    border:1px solid rgba(201,162,39,.55); display:grid;place-items:center; flex:0 0 auto;
-  }
-  .mark svg{width:26px;height:26px;display:block}
-  .top h1{font-size:21px;letter-spacing:.2px}
-  .top .sub{margin:2px 0 0;font-size:12.5px;color:#b9c9d6}
-  .top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .badge{
-    font-size:11.5px;padding:5px 11px;border-radius:999px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e8eef3;
-    text-decoration:none;
-  }
-  .badge.gold{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.6);color:#f0d98a}
-  .badge.nav{border-color:rgba(255,255,255,.42);color:#fff}
-  .badge.nav:hover{background:rgba(255,255,255,.2)}
-  .badge.nav.on{background:#fff;color:#0c2438;border-color:#fff;font-weight:600}
-  .wrap{max-width:1500px;margin:0 auto;padding:18px 18px 40px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    box-shadow:0 1px 2px rgba(18,32,46,.04), 0 8px 24px -18px rgba(18,32,46,.35);
-  }
-  .notice{
-    display:flex;gap:14px;align-items:flex-start;padding:14px 18px;margin-bottom:14px;
-    background:#fffdf5;border:1px solid #ecdfae;border-right:4px solid var(--gold);border-radius:12px;
-  }
-  .notice .ico{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#3a2d00;
-    display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
-  .notice h3{font-size:14px;margin-bottom:3px}
-  .notice p{margin:0;font-size:12.8px;color:#5a5040;line-height:1.65}
-  .notice b{color:#2c2515}
-  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
-  .kpi{padding:13px 16px 14px;position:relative;overflow:hidden}
-  .kpi:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--grey)}
-  .kpi.k-all:before{background:var(--navy2)} .kpi.k-yes:before{background:var(--green)}
-  .kpi.k-no:before{background:var(--red)} .kpi.k-ext:before{background:#2f6f9e}
-  .kpi.k-share:before{background:var(--gold)}
-  .kpi .lab{font-size:12px;color:var(--muted);margin-bottom:2px}
-  .kpi .val{font-size:29px;font-weight:700;line-height:1.1;letter-spacing:-.5px}
-  .kpi .val small{font-size:14px;font-weight:600;color:var(--muted);margin-inline-start:2px}
-  .kpi .foot{font-size:11.5px;color:var(--muted);margin-top:3px}
-  .kbar{height:5px;border-radius:99px;background:#ece7db;margin-top:9px;overflow:hidden}
-  .kbar i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .25s ease}
-  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}
-  @media (max-width:1050px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
-  .sec{padding:14px 16px 16px}
-  .sec h2{font-size:15px;margin-bottom:2px}
-  .sec .hint{font-size:12px;color:var(--muted);margin:0 0 12px}
-  table{width:100%;border-collapse:collapse}
-  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #efeade;vertical-align:top}
-  thead th{
-    background:#faf7f0;font-size:12px;color:#5d6a76;font-weight:700;
-    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;
-  }
-  tbody tr:hover{background:#fcfbf7}
-  .tname{font-size:13px;line-height:1.5}
-  .ttype{font-size:12px;color:#4a5865}
-  .num{font-variant-numeric:tabular-nums;font-weight:700}
-  .sharebar{height:6px;border-radius:99px;background:#ece7db;overflow:hidden;min-width:64px;margin-top:5px}
-  .sharebar i{display:block;height:100%;background:var(--green);border-radius:99px}
-  .sharebar.zero i{background:#d8d2c6}
-  .tag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:600}
-  .tag.yes{background:#e7f3ec;color:#15643d;border:1px solid #bfe0cd}
-  .tag.no{background:#fbeae7;color:#a83224;border:1px solid #f0c9c2}
-  .tag.ext{background:#e7f0f8;color:#1e5a86;border:1px solid #c2d8ea}
-  .filters{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px}
-  .fgroup{display:flex;flex-direction:column;gap:5px}
-  .flabel{font-size:11.5px;color:var(--muted)}
-  .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .chipbtn{
-    font:inherit;font-size:12.5px;padding:6px 13px;border-radius:999px;cursor:pointer;
-    border:1px solid var(--line);background:#fbfaf7;color:#3c4a57;transition:.15s;
-  }
-  .chipbtn:hover{border-color:#c9c1ae}
-  .chipbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
-  .chipbtn.on[data-s="prepared"]{background:var(--green);border-color:var(--green)}
-  .chipbtn.on[data-s="notprepared"]{background:var(--red);border-color:var(--red)}
-  .chipbtn.on[data-s="extended"]{background:#2f6f9e;border-color:#2f6f9e}
-  select,input[type=search]{
-    font:inherit;font-size:12.5px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);
-    background:#fbfaf7;color:#22313f;
-  }
-  select{min-width:230px}
-  input[type=search]{min-width:260px}
-  .reset{
-    font:inherit;font-size:12.5px;padding:7px 15px;border-radius:9px;cursor:pointer;
-    border:1px solid var(--line);background:#fff;color:#42505d;margin-inline-start:auto;
-  }
-  .reset:hover{border-color:#c9c1ae}
-  .tablewrap{max-height:760px;overflow:auto}
-  .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
-  .plink{font-size:12px;color:#16405c;text-decoration:none;border:1px solid #cfd9e2;background:#f6f9fc;padding:3px 9px;border-radius:999px;white-space:nowrap}
-  .plink:hover{background:#e8f0f7;border-color:#a9bccd}
-  .starmark{color:#b8860b;font-weight:800;margin-inline-start:3px;cursor:help}
-  .note{
-    margin-top:14px;padding:12px 16px;font-size:12.2px;color:#5d6a76;background:#fffdf8;
-    border:1px dashed #ded4bd;border-radius:12px;line-height:1.7;
-  }
-  .note b{color:#4a5058}
-  .note ul{margin:6px 0 0;padding-inline-start:18px}
-  .note li{margin:3px 0}
-  .foot{margin-top:16px;font-size:11.8px;color:#7b8792;text-align:center;line-height:1.8}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.8px;color:#5d6a76;margin-top:10px}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
-  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
-</style>
+<meta name="theme-color" content="#0c2438">
+<title>فهرس المشاريع — مهرجان الملك عبدالعزيز للإبل</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/>
-      </svg>
-    </div>
-    <div>
-      <h1>المشاريع الفعلية — جدول المشاريع</h1>
-      <p class="sub">مهرجان الملك عبدالعزيز للإبل · قائمة المشاريع وحالة كراسة كل مشروع كما وردت من العميل</p>
-    </div>
-  </div>
-  <div class="top-badges">
-    <span class="badge gold">بيانات فعلية من العميل</span>
-    <a class="badge nav" href="./index.html">الخريطة</a>
-    <a class="badge nav on" href="./projects.html">فهرس المشاريع</a>
-    <a class="badge nav" href="./pin.html">إضافة المواقع</a>
-    <a class="badge nav" href="./demo.html">العرض التجريبي (عينة)</a>
-  </div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 17l4.2-5.6"/><circle cx="12" cy="17" r="1.4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.1"/><circle cx="4" cy="12" r="1.1"/><circle cx="4" cy="18" r="1.1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M5.5 19c0-6.2 3-11 6.5-14 3.5 3 6.5 7.8 6.5 14"/><path d="M12 5.2V19"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14.5l2 2 4-4"/></symbol>
+<symbol id="i-docx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
+<symbol id="i-extend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><path d="M12 8v4.5l3 1.8"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></symbol>
+<symbol id="i-sum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h3M13 12h3M8 16h8"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.6 2.5c-.7.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5"/><rect x="12.5" y="8.5" width="3" height="8.5"/><rect x="17" y="5.5" width="2.5" height="11.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13h10v7.5H7z"/></symbol>
+</defs></svg>
 
-<div class="wrap">
+<header class="cover"><div class="cover-in">
+<div class="cover-brand"><span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M5.5 19c0-6.2 3-11 6.5-14 3.5 3 6.5 7.8 6.5 14"/><path d="M12 5.2V19"/><path d="M9.4 19l2.6-4 2.6 4"/></svg></span><div>
+<div class="cover-org">مهرجان الملك عبدالعزيز للإبل</div>
+<div class="cover-sub"><span class="chip gold">النسخة الحادية عشر</span><span class="chip">لوحة متابعة المشاريع والتكاليف</span></div>
+</div></div>
+<div class="cover-right"><div class="cover-fact"><div class="k">المحفظة</div><div class="v">33 مشروعاً في 6 أنواع</div></div><div class="cover-fact"><div class="k">الأرقام</div><div class="v">من ملفات العميل — بدون أي رقم مُقدَّر</div></div></div>
+</div></header>
+<nav class="nav"><div class="nav-in">
+<a href="./index.html"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span>النظرة العامة</span></a>
+<a href="./projects.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>المشاريع</span></a>
+<a href="./map.html"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>الخريطة</span></a>
+<a href="./project.html?p=4"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg><span>المشروع 4</span></a>
+</div></nav>
 
-  <div class="notice">
-    <div class="ico">!</div>
-    <div>
-      <h3>تنبيه على معنى العمود الثالث</h3>
-      <p>
-        عمود <b>«حالة الكراسة»</b> يعبّر عن حالة <b>إعداد الكراسة</b> الخاصة بكل مشروع —
-        «تم إعداد الكراسة» / «لم يتم إعداد كراسة» / «تم تمديد المشروع» — و<b>ليس</b> عن نسبة الإنجاز التنفيذي للمشروع.
-        هذه الصفحة لا تحتوي على مناطق أو تواريخ أو نسب إنجاز؛ البيانات المنقولة هي فقط ما ورد في الجدول:
-        اسم المشروع، نوع المشروع، وحالة الكراسة.
-      </p>
-    </div>
-  </div>
-
-  <div class="notice" style="background:#f6f9fc;border-color:#cfdce8;border-right-color:#16405c">
-    <div class="ico" style="background:#16405c;color:#fff">◆</div>
-    <div>
-      <h3>هذه الصفحة فهرس المشاريع — ولكل مشروع لوحة مستقلة</h3>
-      <p>
-        جدول المشاريع هو فهرس المشاريع. لكل مشروع <b>لوحة خاصة به</b> (اضغط «فتح اللوحة» في آخر كل صف) تتضمّن:
-        بيانات المشروع والمقاول، بنود المشروع وأحجامها وكمياتها، التكلفة، ومقارنة بإجمالي النسخة السابقة من المهرجان والفرق بينهما.
-        لم تصل بعد بيانات المقاولين والبنود والكميات والتكاليف وأرقام النسخة السابقة، لذلك تظهر هذه الأقسام في كل لوحة
-        <b>بحالة «بانتظار بيانات العميل»</b> دون أي أرقام مقدّرة.
-      </p>
-    </div>
-  </div>
-
-  <section class="kpis">
-    <div class="card kpi k-all"><div class="lab">إجمالي المشاريع</div><div class="val" id="kTotal">0</div><div class="foot">صفوف منقولة من جدول العميل</div></div>
-    <div class="card kpi k-yes"><div class="lab">تم إعداد الكراسة</div><div class="val" id="kYes">0</div><div class="foot" id="kYesFoot">0% من الإجمالي</div></div>
-    <div class="card kpi k-no"><div class="lab">لم يتم إعداد كراسة</div><div class="val" id="kNo">0</div><div class="foot" id="kNoFoot">0% من الإجمالي</div></div>
-    <div class="card kpi k-ext"><div class="lab">تم تمديد المشروع</div><div class="val" id="kExt">0</div><div class="foot">حالة ثالثة وردت في الجدول</div></div>
-    <div class="card kpi k-share"><div class="lab">نسبة إعداد الكراسة</div><div class="val" id="kShare">0<small>%</small></div><div class="kbar"><i id="kShareBar" style="width:0%"></i></div><div class="foot">المشاريع التي تم إعداد كراستها من الإجمالي</div></div>
-  </section>
-
-  <section class="grid2">
-    <div class="card sec">
-      <h2>التوزيع حسب نوع المشروع</h2>
-      <p class="hint">عدد المشاريع لكل نوع، وكم منها تم إعداد كراسته، وكم لم يتم، ونسبة إعداد الكراسة داخل النوع.</p>
-      <table id="typeTable">
-        <thead>
-          <tr>
-            <th style="width:34%">نوع المشروع</th>
-            <th class="num" style="width:9%">العدد</th>
-            <th class="num" style="width:12%">تم الإعداد</th>
-            <th class="num" style="width:13%">لم يتم</th>
-            <th class="num" style="width:10%">ممدد</th>
-            <th style="width:22%">نسبة إعداد الكراسة</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--green)"></i> تم إعداد الكراسة</span>
-        <span><i class="dot" style="background:var(--red)"></i> لم يتم إعداد كراسة</span>
-        <span><i class="dot" style="background:#2f6f9e"></i> تم تمديد المشروع</span>
-      </div>
-    </div>
-
-    <div class="card sec">
-      <h2>إعداد الكراسة: تم مقابل لم يتم</h2>
-      <p class="hint">المقارنة العامة على مستوى القائمة كاملة (بدون فلاتر).</p>
-      <div id="compare"></div>
-      <div class="note" style="margin-top:14px">
-        <b>ملاحظة:</b> «تم تمديد المشروع» حالة ثالثة منفصلة وردت في عمود حالة الكراسة لمشروعين،
-        ولم تُحسب مع «تم إعداد الكراسة» ولا مع «لم يتم إعداد كراسة».
-      </div>
-    </div>
-  </section>
-
-  <section class="card filters">
-    <div class="fgroup">
-      <span class="flabel">حالة الكراسة</span>
-      <div class="chips" id="statusChips">
-        <button class="chipbtn on" data-s="all">الكل</button>
-        <button class="chipbtn" data-s="prepared">تم إعداد الكراسة</button>
-        <button class="chipbtn" data-s="notprepared">لم يتم إعداد كراسة</button>
-        <button class="chipbtn" data-s="extended">تم تمديد المشروع</button>
-      </div>
-    </div>
-    <div class="fgroup">
-      <span class="flabel">نوع المشروع</span>
-      <select id="typeSel"></select>
-    </div>
-    <div class="fgroup">
-      <span class="flabel">بحث في اسم المشروع</span>
-      <input type="search" id="q" placeholder="اكتب كلمة من اسم المشروع…">
-    </div>
-    <button class="reset" id="reset">إعادة ضبط</button>
-  </section>
-
-  <section class="card sec" style="padding-bottom:8px">
-    <h2 style="margin-bottom:2px">جدول المشاريع الكامل</h2>
-    <p class="hint" id="tblHint">جميع الصفوف المنقولة من جدول العميل، بنفس الترتيب المطبوع.</p>
-    <div class="tablewrap">
-      <table id="mainTable">
-        <thead>
-          <tr>
-            <th style="width:52px">#</th>
-            <th>اسم المشروع</th>
-            <th style="width:24%">نوع المشروع</th>
-            <th style="width:17%">حالة الكراسة</th>
-            <th style="width:13%">لوحة المشروع</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>المصدر والحدود:</b>
-    <ul>
-      <li>المصدر: جدول «المشاريع» المستلم من العميل في صورة على الجوال (لم يصل ملف PDF الأصلي حتى إعداد هذه الصفحة)، وتم نقل <b>33 صفاً</b> كما هي مطبوعة، بنفس الترتيب، وتعمل هذه الصفوف كفهرس للمشاريع.</li>
-      <li>الأعمدة المنقولة هي فقط: اسم المشروع، نوع المشروع، حالة الكراسة. لم يُضف أي منطقة أو تاريخ أو نسبة إنجاز، ولم تُربط هذه الصفوف بأي عنصر على المخطط.</li>
-      <li>الخلايا المعلَّمة بـ <span class="starmark">*</span> كلمات لم تكن واضحة تماماً في الصورة؛ كُتبت بأقرب قراءة ممكنة، وهي مسجَّلة في تقرير التسليم للمراجعة.</li>
-    </ul>
-  </div>
-
-  <div class="foot">
-    لوحة متابعة أعمال مهرجان الملك عبدالعزيز للإبل — صفحة المشاريع الفعلية ·
-    <a href="./index.html">الرجوع إلى عرض المخطط (بيانات عينة)</a>
-  </div>
+<div class="page">
+<div class="pagehead"><div><h1>فهرس المشاريع</h1><div class="sub">الجدول كما ورد من العميل: 33 مشروعاً في 6 أنواع، والعمود الثالث حالة إعداد الكراسة.</div></div><a class="btn" href="./index.html"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg>النظرة العامة</a></div>
+<div class="kpis five"><div class="kpi navy"><div class="top"><div class="lab">إجمالي المشاريع</div><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span></div><div class="val">33</div><div class="sub">في 6 أنواع</div></div><div class="kpi ok"><div class="top"><div class="lab">تم إعداد الكراسة</div><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span></div><div class="val">17</div><div class="sub">كراسات جاهزة</div></div><div class="kpi warn"><div class="top"><div class="lab">لم يتم إعداد الكراسة</div><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-docx"/></svg></span></div><div class="val">14</div><div class="sub">تحتاج كراسة</div></div><div class="kpi blue"><div class="top"><div class="lab">تم تمديد المشروع</div><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-extend"/></svg></span></div><div class="val">2</div><div class="sub">مشروعان ممددان</div></div><div class="kpi "><div class="top"><div class="lab">نسبة الكراسات المُعدّة</div><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg></span></div><div class="val">51.5%</div><div class="sub">من إجمالي المشاريع</div></div></div>
+<section class="sec" style="margin-top:16px"><div class="sechead"><span class="si"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h2>المشاريع</h2><span class="note">33 مشروعاً</span><div class="rule"></div></div><div class="card"><div class="filters"><div class="fgroup"><span class="flabel">حالة الكراسة</span><div class="chips" id="statusChips"><button class="chipbtn on" data-s="all">الكل (33)</button><button class="chipbtn" data-s="prepared">تم إعداد الكراسة (17)</button><button class="chipbtn" data-s="notprepared">لم يتم (14)</button><button class="chipbtn" data-s="extended">تم تمديد المشروع (2)</button></div></div><div class="fgroup"><span class="flabel">النوع</span><select id="typeSel"></select></div><div class="fgroup"><span class="flabel">بحث باسم المشروع</span><input type="search" id="q" placeholder="اكتب جزءاً من اسم المشروع…"></div><button class="reset" id="reset">إعادة تعيين</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 8px;flex-wrap:wrap"><div class="hint" id="tblHint" style="margin:0"></div></div><div id="tableHost"></div></section>
+<section class="sec"><div class="sechead"><span class="si"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h2>التوزيع حسب النوع</h2><span class="note">محور القيمة: عدد المشاريع</span><div class="rule"></div></div><div class="card pad"><div class="barchart"><div class="bc-plot" style="--grids:3"><div class="bc-rows"><div class="bc-row"><div class="bc-top"><span class="bc-lab">التشغيل والتجهيزات الأساسية</span><span class="bc-val">6<em> مشروع</em></span></div><div class="bc-track"><i class="blue" style="width:100.0%"></i></div></div><div class="bc-row"><div class="bc-top"><span class="bc-lab">الخدمات والمخرجات</span><span class="bc-val">6<em> مشروع</em></span></div><div class="bc-track"><i class="blue" style="width:100.0%"></i></div></div><div class="bc-row"><div class="bc-top"><span class="bc-lab">المسابقات والمنصة</span><span class="bc-val">6<em> مشروع</em></span></div><div class="bc-track"><i class="blue" style="width:100.0%"></i></div></div><div class="bc-row"><div class="bc-top"><span class="bc-lab">الفحص والإعلام والأمن والإعاشة</span><span class="bc-val">6<em> مشروع</em></span></div><div class="bc-track"><i class="blue" style="width:100.0%"></i></div></div><div class="bc-row"><div class="bc-top"><span class="bc-lab">الخدمات المساندة</span><span class="bc-val">6<em> مشروع</em></span></div><div class="bc-track"><i class="blue" style="width:100.0%"></i></div></div><div class="bc-row"><div class="bc-top"><span class="bc-lab">المخيم الثقافي وبنية الخدمات</span><span class="bc-val">3<em> مشروع</em></span></div><div class="bc-track"><i class="blue" style="width:50.0%"></i></div></div></div><div class="bc-axis"><span>0</span><span>2</span><span>4</span><span>6</span></div></div></div></div></section>
+<div class="note">العمود الثالث يعبّر عن <b>حالة إعداد الكراسة</b> فقط وليس عن نسبة الإنجاز التنفيذي. العلامة <span class="starmark">*</span> تعني أن كلمة واحدة في الصف قُرئت من صورة جدول العميل بغير تأكيد كامل.</div>
+<div class="foot">مهرجان الملك عبدالعزيز للإبل · فهرس المشاريع · كل الأرقام من ملفات العميل، وما لم يصل معلَّم بأنه بانتظار بيانات العميل.<br>لا تُعرض أي أرقام أو مواقع أو حالات مُقدَّرة من عند النظام.</div>
 </div>
 
 <script>
-const TYPE_ORDER = [
-  "التشغيل والتجهيزات الأساسية",
-  "الخدمات والمخرجات",
-  "المسابقات والمنصة",
-  "الفحص والإعلام والأمن والإعاشة",
-  "الخدمات المساندة",
-  "المخيم الثقافي وبنية الخدمات"
-];
-const LABEL = { prepared:"تم إعداد الكراسة", notprepared:"لم يتم إعداد كراسة", extended:"تم تمديد المشروع" };
-
-/* كل صف: [الاسم, النوع, الحالة, خلايا غير مؤكدة (فهرس الحقول: 0=الاسم, 1=النوع, 2=الحالة)] */
-const ROWS = [
-["صيانة ونظافة وتشغيل موقع مهرجان الملك عبدالعزيز للإبل وتهيئة الموقع العام والأعمال التجميلية","التشغيل والتجهيزات الأساسية","prepared",[0]],
-["استئجار المولدات وتشغيلها","التشغيل والتجهيزات الأساسية","prepared",[]],
-["تركيب وفك واستئجار بيوت الشعر","التشغيل والتجهيزات الأساسية","prepared",[]],
-["فك واستئجار الخيام الأوروبية","التشغيل والتجهيزات الأساسية","prepared",[]],
-["تركيب وصيانة الكاميرات الأمنية للموقع + الهجن","التشغيل والتجهيزات الأساسية","prepared",[0]],
-["توريد وتركيب دورات مياه (كونتنس) بنظام الإبحار","التشغيل والتجهيزات الأساسية","prepared",[0]],
-["المحروقات","الخدمات والمخرجات","extended",[]],
-["العمالة والأعلاف","الخدمات والمخرجات","prepared",[]],
-["أغنية المهرجان","الخدمات والمخرجات","notprepared",[]],
-["صيانة ونقل وتركيب وتشغيل الشاشات","الخدمات والمخرجات","prepared",[]],
-["الأوشحة والقلائد والبارق","الخدمات والمخرجات","notprepared",[0]],
-["تصميم وتنفيذ الكؤوس الملكية","الخدمات والمخرجات","notprepared",[]],
-["احتياجات مسابقة الطبع","المسابقات والمنصة","prepared",[0]],
-["إشراف ومتابعة سباق الهجن","المسابقات والمنصة","notprepared",[]],
-["الكوادر البشرية - استقطاب متعاونين","المسابقات والمنصة","prepared",[]],
-["تنفيذ وتوريد كؤوس مسابقات مهرجان الملك عبدالعزيز للإبل للفئات الفردية","المسابقات والمنصة","notprepared",[]],
-["تصميم وتنفيذ وتشغيل طرح العهود لمهرجان الملك عبدالعزيز","المسابقات والمنصة","prepared",[0]],
-["تصميم وتنفيذ وتشغيل منصة العرض النهائي للمالك في منطقة الريبات وتنفيذ وتشغيل المخيم الثقافي","المسابقات والمنصة","notprepared",[0]],
-["مستلزمات واحتياجات لجنة فحص العينات","الفحص والإعلام والأمن والإعاشة","notprepared",[]],
-["الإشراف العمليات المحاسبية لمهرجان الملك عبدالعزيز","الفحص والإعلام والأمن والإعاشة","notprepared",[0]],
-["النقل التلفزيوني","الفحص والإعلام والأمن والإعاشة","prepared",[]],
-["خدمات الإنتاج والنشر والتسويق","الفحص والإعلام والأمن والإعاشة","prepared",[]],
-["خدمات وأعمال تشغيل الحراسات الأمنية","الفحص والإعلام والأمن والإعاشة","prepared",[]],
-["إعاشة","الفحص والإعلام والأمن والإعاشة","prepared",[]],
-["مشروع توريد مواد نظافة وعناية وصيانة وخدمات لوجستية لمخيم المشرف العام","الخدمات المساندة","notprepared",[]],
-["تقديم خدمات الضيافة لمخيم المشرف العام على مهرجان الملك عبدالعزيز للإبل","الخدمات المساندة","notprepared",[]],
-["توريد الاحتياجات الفنية","الخدمات المساندة","extended",[]],
-["تقديم خدمات إعاشة لمخيم المشرف العام","الخدمات المساندة","notprepared",[]],
-["فك وتركيب مخيم المشرف العام لمهرجان الملك عبدالعزيز","الخدمات المساندة","notprepared",[]],
-["استئجار كرفان ملكي لمدة شهر","الخدمات المساندة","notprepared",[]],
-["صيانة السيارات الكلاسيكية المتواجدة في موقع مهرجان الملك عبدالعزيز للإبل","المخيم الثقافي وبنية الخدمات","prepared",[]],
-["نقل وفك وتركيب مخيم ضيوف مهرجان الملك عبدالعزيز للإبل","المخيم الثقافي وبنية الخدمات","notprepared",[]],
-["تنفيذ وتشغيل المخيم الثقافي","المخيم الثقافي وبنية الخدمات","prepared",[]]
-].map((r,i)=>({no:i+1,name:r[0],type:r[1],status:r[2],unsure:r[3]}));
-
+const ROWS = [{"no": 1, "name": "صيانة ونظافة وتشغيل موقع مهرجان الملك عبدالعزيز للإبل وتهيئة الموقع العام والأعمال التجميلية", "type": "التشغيل والتجهيزات الأساسية", "status": "prepared", "unsure": [0]}, {"no": 2, "name": "استئجار المولدات وتشغيلها", "type": "التشغيل والتجهيزات الأساسية", "status": "prepared", "unsure": []}, {"no": 3, "name": "تركيب وفك واستئجار بيوت الشعر", "type": "التشغيل والتجهيزات الأساسية", "status": "prepared", "unsure": []}, {"no": 4, "name": "فك واستئجار الخيام الأوروبية", "type": "التشغيل والتجهيزات الأساسية", "status": "prepared", "unsure": []}, {"no": 5, "name": "تركيب وصيانة الكاميرات الأمنية للموقع + الهجن", "type": "التشغيل والتجهيزات الأساسية", "status": "prepared", "unsure": [0]}, {"no": 6, "name": "توريد وتركيب دورات مياه (كونتنس) بنظام الإبحار", "type": "التشغيل والتجهيزات الأساسية", "status": "prepared", "unsure": [0]}, {"no": 7, "name": "المحروقات", "type": "الخدمات والمخرجات", "status": "extended", "unsure": []}, {"no": 8, "name": "العمالة والأعلاف", "type": "الخدمات والمخرجات", "status": "prepared", "unsure": []}, {"no": 9, "name": "أغنية المهرجان", "type": "الخدمات والمخرجات", "status": "notprepared", "unsure": []}, {"no": 10, "name": "صيانة ونقل وتركيب وتشغيل الشاشات", "type": "الخدمات والمخرجات", "status": "prepared", "unsure": []}, {"no": 11, "name": "الأوشحة والقلائد والبارق", "type": "الخدمات والمخرجات", "status": "notprepared", "unsure": [0]}, {"no": 12, "name": "تصميم وتنفيذ الكؤوس الملكية", "type": "الخدمات والمخرجات", "status": "notprepared", "unsure": []}, {"no": 13, "name": "احتياجات مسابقة الطبع", "type": "المسابقات والمنصة", "status": "prepared", "unsure": [0]}, {"no": 14, "name": "إشراف ومتابعة سباق الهجن", "type": "المسابقات والمنصة", "status": "notprepared", "unsure": []}, {"no": 15, "name": "الكوادر البشرية - استقطاب متعاونين", "type": "المسابقات والمنصة", "status": "prepared", "unsure": []}, {"no": 16, "name": "تنفيذ وتوريد كؤوس مسابقات مهرجان الملك عبدالعزيز للإبل للفئات الفردية", "type": "المسابقات والمنصة", "status": "notprepared", "unsure": []}, {"no": 17, "name": "تصميم وتنفيذ وتشغيل طرح العهود لمهرجان الملك عبدالعزيز", "type": "المسابقات والمنصة", "status": "prepared", "unsure": [0]}, {"no": 18, "name": "تصميم وتنفيذ وتشغيل منصة العرض النهائي للمالك في منطقة الريبات وتنفيذ وتشغيل المخيم الثقافي", "type": "المسابقات والمنصة", "status": "notprepared", "unsure": [0]}, {"no": 19, "name": "مستلزمات واحتياجات لجنة فحص العينات", "type": "الفحص والإعلام والأمن والإعاشة", "status": "notprepared", "unsure": []}, {"no": 20, "name": "الإشراف العمليات المحاسبية لمهرجان الملك عبدالعزيز", "type": "الفحص والإعلام والأمن والإعاشة", "status": "notprepared", "unsure": [0]}, {"no": 21, "name": "النقل التلفزيوني", "type": "الفحص والإعلام والأمن والإعاشة", "status": "prepared", "unsure": []}, {"no": 22, "name": "خدمات الإنتاج والنشر والتسويق", "type": "الفحص والإعلام والأمن والإعاشة", "status": "prepared", "unsure": []}, {"no": 23, "name": "خدمات وأعمال تشغيل الحراسات الأمنية", "type": "الفحص والإعلام والأمن والإعاشة", "status": "prepared", "unsure": []}, {"no": 24, "name": "إعاشة", "type": "الفحص والإعلام والأمن والإعاشة", "status": "prepared", "unsure": []}, {"no": 25, "name": "مشروع توريد مواد نظافة وعناية وصيانة وخدمات لوجستية لمخيم المشرف العام", "type": "الخدمات المساندة", "status": "notprepared", "unsure": []}, {"no": 26, "name": "تقديم خدمات الضيافة لمخيم المشرف العام على مهرجان الملك عبدالعزيز للإبل", "type": "الخدمات المساندة", "status": "notprepared", "unsure": []}, {"no": 27, "name": "توريد الاحتياجات الفنية", "type": "الخدمات المساندة", "status": "extended", "unsure": []}, {"no": 28, "name": "تقديم خدمات إعاشة لمخيم المشرف العام", "type": "الخدمات المساندة", "status": "notprepared", "unsure": []}, {"no": 29, "name": "فك وتركيب مخيم المشرف العام لمهرجان الملك عبدالعزيز", "type": "الخدمات المساندة", "status": "notprepared", "unsure": []}, {"no": 30, "name": "استئجار كرفان ملكي لمدة شهر", "type": "الخدمات المساندة", "status": "notprepared", "unsure": []}, {"no": 31, "name": "صيانة السيارات الكلاسيكية المتواجدة في موقع مهرجان الملك عبدالعزيز للإبل", "type": "المخيم الثقافي وبنية الخدمات", "status": "prepared", "unsure": []}, {"no": 32, "name": "نقل وفك وتركيب مخيم ضيوف مهرجان الملك عبدالعزيز للإبل", "type": "المخيم الثقافي وبنية الخدمات", "status": "notprepared", "unsure": []}, {"no": 33, "name": "تنفيذ وتشغيل المخيم الثقافي", "type": "المخيم الثقافي وبنية الخدمات", "status": "prepared", "unsure": []}];
+const LABEL = {prepared:"تم إعداد الكراسة", notprepared:"لم يتم إعداد الكراسة", extended:"تم تمديد المشروع"};
+const CLS = {prepared:"yes", notprepared:"no", extended:"ext"};
+const TYPES = ["التشغيل والتجهيزات الأساسية", "الخدمات والمخرجات", "المسابقات والمنصة", "الفحص والإعلام والأمن والإعاشة", "الخدمات المساندة", "المخيم الثقافي وبنية الخدمات"];
 const total = ROWS.length;
-const count = s => ROWS.filter(r=>r.status===s).length;
-const yes = count("prepared"), no = count("notprepared"), ext = count("extended");
-const pct = (a,b) => b ? Math.round(a*1000/b)/10 : 0;
-
-document.getElementById("kTotal").textContent = total;
-document.getElementById("kYes").textContent = yes;
-document.getElementById("kNo").textContent = no;
-document.getElementById("kExt").textContent = ext;
-document.getElementById("kShare").innerHTML = pct(yes,total) + "<small>%</small>";
-document.getElementById("kShareBar").style.width = pct(yes,total) + "%";
-document.getElementById("kYesFoot").textContent = pct(yes,total) + "% من الإجمالي";
-document.getElementById("kNoFoot").textContent = pct(no,total) + "% من الإجمالي";
-
-/* جدول الأنواع */
-const tbody = document.querySelector("#typeTable tbody");
-TYPE_ORDER.forEach(t=>{
-  const rows = ROWS.filter(r=>r.type===t);
-  const y = rows.filter(r=>r.status==="prepared").length;
-  const n = rows.filter(r=>r.status==="notprepared").length;
-  const e = rows.filter(r=>r.status==="extended").length;
-  const p = pct(y,rows.length);
-  const tr = document.createElement("tr");
-  tr.innerHTML =
-    '<td class="ttype" style="font-size:12.5px">' + t + '</td>' +
-    '<td class="num">' + rows.length + '</td>' +
-    '<td class="num" style="color:var(--green)">' + y + '</td>' +
-    '<td class="num" style="color:var(--red)">' + n + '</td>' +
-    '<td class="num" style="color:#2f6f9e">' + e + '</td>' +
-    '<td><div class="num" style="font-size:12.5px">' + p + '%</div>' +
-      '<div class="sharebar' + (p===0?' zero':'') + '"><i style="width:' + p + '%"></i></div></td>';
-  tbody.appendChild(tr);
-});
-const sum = document.createElement("tr");
-sum.innerHTML =
-  '<td style="font-weight:700">الإجمالي</td>' +
-  '<td class="num">' + total + '</td>' +
-  '<td class="num" style="color:var(--green)">' + yes + '</td>' +
-  '<td class="num" style="color:var(--red)">' + no + '</td>' +
-  '<td class="num" style="color:#2f6f9e">' + ext + '</td>' +
-  '<td><div class="num" style="font-size:12.5px">' + pct(yes,total) + '%</div>' +
-    '<div class="sharebar"><i style="width:' + pct(yes,total) + '%"></i></div></td>';
-sum.style.background = "#faf7f0";
-tbody.appendChild(sum);
-
-/* مقارنة تم/لم يتم */
-(function(){
-  const host = document.getElementById("compare");
-  const max = Math.max(yes,no,1);
-  const bar = (lab,val,color,cls)=>{
-    const w = Math.round(val*100/max);
-    return '<div style="margin-bottom:12px">' +
-      '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">' +
-        '<span>' + lab + '</span><span class="num">' + val + ' <span style="color:var(--muted);font-weight:400">(' + pct(val,total) + '%)</span></span>' +
-      '</div>' +
-      '<div style="height:14px;border-radius:8px;background:#f0ece2;overflow:hidden">' +
-        '<i style="display:block;height:100%;width:' + w + '%;background:' + color + ';border-radius:8px"></i>' +
-      '</div></div>';
-  };
-  host.innerHTML =
-    bar("تم إعداد الكراسة", yes, "var(--green)") +
-    bar("لم يتم إعداد كراسة", no, "var(--red)") +
-    bar("تم تمديد المشروع", ext, "#2f6f9e") +
-    '<div style="display:flex;gap:10px;margin-top:14px">' +
-      '<div class="card" style="flex:1;padding:10px 12px"><div style="font-size:11.5px;color:var(--muted)">مشاريع تحتاج كراسة ولم تُعدّ بعد</div>' +
-      '<div class="num" style="font-size:22px;color:var(--red)">' + no + ' <span style="font-size:12px;color:var(--muted);font-weight:400">من ' + total + '</span></div></div>' +
-      '<div class="card" style="flex:1;padding:10px 12px"><div style="font-size:11.5px;color:var(--muted)">كراسات جاهزة</div>' +
-      '<div class="num" style="font-size:22px;color:var(--green)">' + yes + ' <span style="font-size:12px;color:var(--muted);font-weight:400">من ' + total + '</span></div></div>' +
-    '</div>';
-})();
-
-/* الفلاتر */
-const state = { status:"all", type:"all", q:"" };
+const state = {status:"all", type:"all", q:""};
 const typeSel = document.getElementById("typeSel");
-typeSel.innerHTML = '<option value="all">كل الأنواع</option>' + TYPE_ORDER.map(t=>'<option value="'+t+'">'+t+'</option>').join("");
-
-const stars = cell => cell;
+typeSel.innerHTML = '<option value="all">كل الأنواع</option>' + TYPES.map(function(t){
+  return '<option value="'+t+'">'+t+'</option>';}).join("");
+const host = document.getElementById("tableHost");
 
 function render(){
-  const tb = document.querySelector("#mainTable tbody");
-  tb.innerHTML = "";
-  const list = ROWS.filter(r=>
-    (state.status==="all" || r.status===state.status) &&
-    (state.type==="all" || r.type===state.type) &&
-    (!state.q || r.name.includes(state.q))
-  );
-  list.forEach(r=>{
-    const tr = document.createElement("tr");
-    const nm = r.name + (r.unsure.includes(0) ? ' <span class="starmark" title="قراءة غير مؤكدة تماماً من الصورة">*</span>' : '');
-    const tp = r.type + (r.unsure.includes(1) ? ' <span class="starmark">*</span>' : '');
-    tr.innerHTML =
-      '<td class="num" style="color:var(--muted);font-weight:400">' + r.no + '</td>' +
-      '<td class="tname">' + nm + '</td>' +
-      '<td class="ttype">' + tp + '</td>' +
-      '<td><span class="tag ' + (r.status==="prepared"?"yes":r.status==="notprepared"?"no":"ext") + '">' + LABEL[r.status] + '</span></td>' +
-      '<td><a class="plink" href="project.html?p=' + r.no + '">فتح اللوحة ←</a></td>';
-    tb.appendChild(tr);
+  const list = ROWS.filter(function(r){
+    return (state.status==="all" || r.status===state.status) &&
+           (state.type==="all" || r.type===state.type) &&
+           (!state.q || r.name.indexOf(state.q) > -1);
   });
+  let html = '<div class="tblwrap stackwrap"><table class="tbl stack"><thead><tr>' +
+    '<th class="num" style="width:52px">م</th><th>اسم المشروع</th><th style="width:230px">النوع</th>' +
+    '<th style="width:180px">حالة الكراسة</th><th style="width:110px"></th></tr></thead><tbody>';
   if (!list.length){
-    const tr = document.createElement("tr");
-    tr.innerHTML = '<td colspan="5" class="empty">لا توجد صفوف مطابقة للفلتر الحالي.</td>';
-    tb.appendChild(tr);
+    html += '<tr><td colspan="5"><div class="empty-state" style="margin:14px"><div class="et">لا مشاريع مطابقة</div>' +
+            '<div class="es">جرّب نوعاً آخر أو أعد تعيين الفلاتر.</div></div></td></tr>';
   }
+  list.forEach(function(r){
+    const star = r.unsure.indexOf(0) > -1 ? ' <span class="starmark" title="كلمة غير مؤكدة القراءة من صورة الجدول">*</span>' : '';
+    const star2 = r.unsure.indexOf(1) > -1 ? ' <span class="starmark" title="قراءة غير مؤكدة من صورة الجدول">*</span>' : '';
+    html += '<tr><td class="idx num">'+r.no+'</td><td><div class="nm">'+r.name+star+'</div></td>' +
+      '<td class="ty">'+r.type+star2+'</td><td><span class="tag '+CLS[r.status]+'">'+LABEL[r.status]+'</span></td>' +
+      '<td class="td-go"><a class="go" href="./project.html?p='+r.no+'">اللوحة ←</a></td></tr>';
+  });
+  html += '</tbody></table></div>';
+  host.innerHTML = html;
   document.getElementById("tblHint").textContent =
     "عرض " + list.length + " من " + total + " مشروعاً" +
     (state.status==="all" && state.type==="all" && !state.q ? "" : " (مفلتر)") +
-    " · في المفلتر: تم الإعداد " + list.filter(r=>r.status==="prepared").length +
-    " / لم يتم " + list.filter(r=>r.status==="notprepared").length +
-    " / ممدد " + list.filter(r=>r.status==="extended").length;
+    " · في المفلتر: تم الإعداد " + list.filter(function(r){return r.status==="prepared";}).length +
+    " / لم يتم " + list.filter(function(r){return r.status==="notprepared";}).length +
+    " / ممدد " + list.filter(function(r){return r.status==="extended";}).length;
 }
-
-document.querySelectorAll("#statusChips .chipbtn").forEach(b=>{
-  b.addEventListener("click", ()=>{
-    document.querySelectorAll("#statusChips .chipbtn").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");
-    state.status = b.dataset.s;
-    render();
+document.querySelectorAll("#statusChips .chipbtn").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#statusChips .chipbtn").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); state.status = b.dataset.s; render();
   });
 });
-typeSel.addEventListener("change", ()=>{ state.type = typeSel.value; render(); });
-document.getElementById("q").addEventListener("input", e=>{ state.q = e.target.value.trim(); render(); });
-document.getElementById("reset").addEventListener("click", ()=>{
+typeSel.addEventListener("change", function(){ state.type = typeSel.value; render(); });
+document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); render(); });
+document.getElementById("reset").addEventListener("click", function(){
   state.status="all"; state.type="all"; state.q="";
-  document.getElementById("q").value = "";
-  typeSel.value = "all";
-  document.querySelectorAll("#statusChips .chipbtn").forEach(x=>x.classList.remove("on"));
+  document.getElementById("q").value=""; typeSel.value="all";
+  document.querySelectorAll("#statusChips .chipbtn").forEach(function(x){x.classList.remove("on");});
   document.querySelector('#statusChips .chipbtn[data-s="all"]').classList.add("on");
   render();
 });
-
 render();
 </script>
-</body>
-</html>
+
+</body></html>
