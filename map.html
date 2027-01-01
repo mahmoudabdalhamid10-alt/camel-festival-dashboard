@@ -2,343 +2,58 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c2438">
 <title>خريطة بنود المشروع 4 — مهرجان الملك عبدالعزيز للإبل</title>
-<style>
-  :root{
-    --ink:#12202e; --muted:#65727f; --paper:#f4f1ea; --card:#ffffff;
-    --line:#e5ded1; --navy:#0c2438; --navy2:#16405c; --gold:#c9a227;
-    --green:#1f7a4d; --amber:#cf8a09; --red:#bf3b2c; --grey:#9aa3ab;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--paper);color:var(--ink);font-family:"Segoe UI","Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.55}
-  h1,h2,h3{margin:0;font-weight:700}
-  a{color:inherit}
-  .top{background:linear-gradient(120deg,#0b2133 0%,#143a54 60%,#1b4a67 100%);color:#fff;padding:14px 22px 16px;
-    border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px}
-  .mark{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.55);display:grid;place-items:center;flex:0 0 auto}
-  .mark svg{width:24px;height:24px;display:block}
-  .top h1{font-size:19px}
-  .top .sub{margin:2px 0 0;font-size:12px;color:#b9c9d6}
-  .top-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .badge{font-size:11.5px;padding:5px 11px;border-radius:999px;text-decoration:none;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e8eef3}
-  .badge.gold{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.6);color:#f0d98a}
-  .badge.nav:hover{background:rgba(255,255,255,.2)}
-  .badge.on{background:#fff;color:#0c2438;border-color:#fff;font-weight:600}
-  .wrap{max-width:1560px;margin:0 auto;padding:14px 14px 30px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(18,32,46,.04),0 8px 24px -18px rgba(18,32,46,.35)}
-  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;margin-bottom:10px}
-  .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fbfaf7}
-  .seg button{font:inherit;font-size:12.5px;padding:6px 13px;border:0;background:transparent;cursor:pointer;color:#42505d}
-  .seg button.on{background:var(--navy);color:#fff}
-  .zbtn{width:33px;height:33px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1;color:#33414d}
-  .zbtn:hover{border-color:#c9c1ae}
-  .count{font-size:12.5px;color:var(--muted);margin-inline-start:auto;display:flex;gap:12px;align-items:center}
-  .count b{color:var(--ink)}
-  .layout{display:grid;grid-template-columns:1fr 352px;gap:12px;align-items:start}
-  @media (max-width:1000px){.layout{grid-template-columns:1fr}}
-  .mapcard{position:relative;overflow:hidden;background:#0e1a24}
-  #vp{position:relative;width:100%;height:min(78vh,860px);overflow:hidden;touch-action:none;cursor:grab;background:#0e1a24}
-  #vp.grabbing{cursor:grabbing}
-  #stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-  #stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-  .pin{position:absolute;transform:translate(-50%,-100%) scale(var(--k,1));transform-origin:50% 100%;cursor:pointer;z-index:3}
-  .pin .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#241a00;font-weight:800;font-size:11.5px;
-    display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.5)}
-  .pin.sel .dot{background:#fff;color:var(--navy);box-shadow:0 0 0 4px rgba(201,162,39,.6)}
-  .pin.ghost .dot{background:rgba(255,255,255,.75);color:#8a7a4f;border-style:dashed}
-  .panel{overflow:hidden}
-  .phead{padding:10px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
-  .psearch{padding:9px 12px;border-bottom:1px solid var(--line)}
-  .psearch input{width:100%;font:inherit;font-size:12.5px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:#fbfaf7}
-  .pfilters{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .pfilters button{font:inherit;font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#fbfaf7;cursor:pointer;color:#3c4a57}
-  .pfilters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-  .plist{max-height:min(58vh,600px);overflow:auto}
-  .pitem{display:flex;gap:9px;padding:8px 12px;border-bottom:1px solid #f2ede3;cursor:pointer;align-items:flex-start}
-  .pitem:hover{background:#fcfbf7}
-  .pitem.on{background:#fff8e6}
-  .pnum{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#eef2f6;color:#33414d;font-size:11px;font-weight:700;display:grid;place-items:center}
-  .pitem.placed .pnum{background:var(--gold);color:#241a00}
-  .pname{font-size:12.2px;line-height:1.45}
-  .pmeta{font-size:10.8px;color:var(--muted);margin-top:2px}
-  .dotp{width:7px;height:7px;border-radius:50%;display:inline-block;margin-inline-end:5px}
-  .dotp.on{background:var(--green)} .dotp.off{background:#c9c2b4}
-  .empty{padding:20px;text-align:center;color:var(--muted);font-size:12.5px}
-  .popup{position:absolute;inset-inline-start:12px;bottom:12px;max-width:330px;background:#fff;border:1px solid var(--line);
-    border-radius:12px;padding:11px 13px;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:6;display:none}
-  .popup.show{display:block}
-  .popup .nm{font-size:13px;font-weight:700;line-height:1.45}
-  .popup .mt{font-size:11.5px;color:var(--muted);margin:4px 0 8px}
-  .popup a{font-size:12px;color:var(--navy2);text-decoration:none;border:1px solid #cfd9e2;background:#f6f9fc;padding:3px 10px;border-radius:999px;display:inline-block;margin-inline-end:6px}
-  .tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:600}
-  .tag.yes{background:#e7f3ec;color:#15643d;border:1px solid #bfe0cd}
-  .tag.no{background:#fbeae7;color:#a83224;border:1px solid #f0c9c2}
-  .tag.ext{background:#e7f0f8;color:#1e5a86;border:1px solid #c2d8ea}
-  .hintchip{position:absolute;top:10px;inset-inline-start:10px;background:rgba(12,36,56,.86);color:#f0d98a;font-size:11.5px;
-    padding:5px 11px;border-radius:999px;z-index:6;display:none;max-width:calc(100% - 20px)}
-  .hintchip.show{display:block}
-  @media (max-width:700px){
-    .popup{position:fixed;inset-inline:10px;inset-block-end:10px;max-width:none;max-height:48vh;overflow:auto;z-index:40}
-    .popup .grid{grid-template-columns:1fr}
-    #vp{height:min(72vh,640px)}
-  }
-  .note{margin-top:12px;padding:11px 14px;font-size:12.2px;color:#5d6a76;background:#fffdf8;border:1px dashed #ded4bd;border-radius:12px;line-height:1.7}
-  .note b{color:#4a5058}
-  .foot{margin-top:14px;font-size:11.6px;color:#7b8792;text-align:center;line-height:1.8}
-  .toast{position:fixed;inset-inline-start:50%;transform:translateX(50%);bottom:24px;background:#12202e;color:#fff;font-size:13px;
-    padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:50}
-  .toast.show{opacity:1}
-  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .btn{font:inherit;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#33414d;cursor:pointer;text-decoration:none;display:inline-block}
-  .btn:hover{border-color:#c9c1ae}
-  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
-  .btn.danger{background:#fff;border-color:#e8bdb6;color:#a83224}
-  .selbar{padding:11px 14px;margin-bottom:10px;border-radius:12px;background:#fffdf3;border:1px solid #ecdfae;border-right:4px solid var(--gold);
-    display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
-  .selbar b{color:#2c2515}
-
-  .conf{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid;display:inline-block;line-height:1.5}
-  .conf.c{background:#eaf6ee;border-color:#b9dfc7;color:#1f7a4d}
-  .conf.a{background:#fdf3e0;border-color:#ecd39a;color:#8a5a05}
-  .conf.u{background:#f2f2f2;border-color:#dcdcdc;color:#6d6d6d}
-  .pin .dot{width:24px;height:24px;font-size:10.5px}
-  .pin.ap .dot{background:#f0b429;color:#3a2a00}
-  .pin.cf .dot{background:#1f7a4d;color:#fff}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#42505d;align-items:center;padding:8px 12px}
-  .legend i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-inline-end:5px;vertical-align:-1px}
-  .pin .lbl{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:9.5px;color:#fff;background:rgba(12,36,56,.82);
-    padding:1px 5px;border-radius:5px;white-space:nowrap;display:none}
-  #vp.zoomed .pin .lbl{display:block}
-  .note2{padding:11px 14px;margin-top:10px;border-radius:12px;background:#fffdf3;border:1px solid #ecdfae;border-right:4px solid var(--gold);font-size:12.5px;line-height:1.7}
-  .note2 b{color:#2c2515}
-  .empty{padding:18px;text-align:center;color:var(--muted);font-size:12.5px}
-  .popup{position:absolute;inset-inline-start:14px;inset-block-end:14px;max-width:330px;background:#fff;border:1px solid var(--line);
-    border-radius:13px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.28);display:none;z-index:6;font-size:12.5px}
-  .popup.show{display:block}
-  .popup .nm{font-weight:700;font-size:13.5px;margin-bottom:3px}
-  .popup .mt{color:var(--muted);font-size:11.5px;margin-bottom:7px}
-  .popup a{display:block;font-size:12px;color:#0c2438;font-weight:600;margin-top:6px;text-decoration:none}
-  .popup .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:7px 0 4px;font-size:11.8px}
-  .popup .grid span{color:var(--muted)}
-  .popup .why{font-size:11.5px;color:#5d6b78;background:#f7f5f0;border-radius:8px;padding:7px 9px;margin-top:6px;line-height:1.6}
-  .hintchip{position:absolute;inset-inline-start:12px;inset-block-start:12px;background:rgba(12,36,56,.88);color:#fff;font-size:11.5px;
-    padding:7px 12px;border-radius:999px;display:none;max-width:82%}
-  .hintchip.show{display:block}
-  @media (max-width:700px){
-    .popup{position:fixed;inset-inline:10px;inset-block-end:10px;max-width:none;max-height:48vh;overflow:auto;z-index:40}
-    .popup .grid{grid-template-columns:1fr}
-    #vp{height:min(72vh,640px)}
-  }
-</style>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/><path d="M12 5V2"/></svg></div>
-    <div>
-      <h1>خريطة بنود المشروع 4</h1>
-      <p class="sub">مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان</p>
-    </div>
-  </div>
-  <div class="top-badges">
-    <span class="badge gold">مواقع مبدئية — تحتاج تأكيد العميل</span>
-    <a class="badge nav" href="./projects.html">فهرس المشاريع</a>
-    <a class="badge nav" href="./project.html?p=4">لوحة المشروع 4</a>
-    <a class="badge nav on" href="./map.html">الخريطة</a>
-  </div>
-</header>
-<div class="wrap">
-  <div class="card toolbar">
-    <div class="seg">
-      <button data-layer="plan" class="on">مخطط الموقع</button>
-      <button data-layer="sat">صورة الأقمار الصناعية</button>
-    </div>
-    <button class="zbtn" id="zin" title="تكبير">+</button>
-    <button class="zbtn" id="zout" title="تصغير">−</button>
-    <button class="zbtn" id="zfit" title="ملاءمة الشاشة">⤢</button>
-    <div class="count">
-      <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#1f7a4d"></i> مؤكد <b id="cC">0</b></span>
-      <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#f0b429"></i> تقريبي <b id="cA">0</b></span>
-      <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#9aa3ab"></i> غير محدد <b id="cU">0</b></span>
-    </div>
-  </div>
 
-  <div class="layout">
-    <div class="card mapcard">
-      <div id="vp">
-        <div id="stage">
-          <img id="planImg" src="map.jpg" alt="مخطط موقع المهرجان">
-          <img id="satImg" src="satellite-v2.jpg" alt="صورة الأقمار الصناعية لموقع المهرجان — النسخة المصححة الألوان" style="display:none">
-          <div id="pinLayer" style="position:absolute;inset:0"></div>
-        </div>
-        <div class="hintchip" id="chipSat">صورة الأقمار الصناعية بالنسخة المصححة الألوان التي أرسلها العميل — الدبابيس معروضة على مخطط الموقع لأن إحداثيات الصورة غير مرتبطة بالمخطط</div>
-        <div class="popup" id="popup"></div>
-      </div>
-      <div class="legend">
-        <span><i style="background:#1f7a4d"></i>مؤكد: الاسم يطابق عنصراً في مفتاح المخطط</span>
-        <span><i style="background:#f0b429"></i>تقريبي: الموضع مُستنتج من الاسم والقسم</span>
-        <span><i style="background:#9aa3ab"></i>غير محدد: لا يوجد ما يحدد الموقع</span>
-      </div>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 17l4.2-5.6"/><circle cx="12" cy="17" r="1.4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.1"/><circle cx="4" cy="12" r="1.1"/><circle cx="4" cy="18" r="1.1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M5.5 19c0-6.2 3-11 6.5-14 3.5 3 6.5 7.8 6.5 14"/><path d="M12 5.2V19"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14.5l2 2 4-4"/></symbol>
+<symbol id="i-docx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
+<symbol id="i-extend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><path d="M12 8v4.5l3 1.8"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></symbol>
+<symbol id="i-sum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h3M13 12h3M8 16h8"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.6 2.5c-.7.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5"/><rect x="12.5" y="8.5" width="3" height="8.5"/><rect x="17" y="5.5" width="2.5" height="11.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13h10v7.5H7z"/></symbol>
+</defs></svg>
 
-    <div class="card panel">
-      <div class="phead"><span>بنود المشروع 4</span><span style="font-size:11.5px;color:var(--muted)" id="listCount"></span></div>
-      <div class="psearch"><input id="q" placeholder="ابحث باسم البند…"></div>
-      <div class="pfilters" id="filters">
-        <button class="on" data-f="all">الكل</button>
-        <button data-f="confirmed">مؤكد</button>
-        <button data-f="approx">تقريبي</button>
-        <button data-f="unknown">غير محدد</button>
-      </div>
-      <div class="plist" id="list"></div>
-    </div>
-  </div>
+<header class="cover"><div class="cover-in">
+<div class="cover-brand"><span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M5.5 19c0-6.2 3-11 6.5-14 3.5 3 6.5 7.8 6.5 14"/><path d="M12 5.2V19"/><path d="M9.4 19l2.6-4 2.6 4"/></svg></span><div>
+<div class="cover-org">مهرجان الملك عبدالعزيز للإبل</div>
+<div class="cover-sub"><span class="chip gold">النسخة الحادية عشر</span><span class="chip">لوحة متابعة المشاريع والتكاليف</span></div>
+</div></div>
+<div class="cover-right"><div class="cover-fact"><div class="k">المحفظة</div><div class="v">33 مشروعاً في 6 أنواع</div></div><div class="cover-fact"><div class="k">الأرقام</div><div class="v">من ملفات العميل — بدون أي رقم مُقدَّر</div></div></div>
+</div></header>
+<div class="projbar" id="projbar"><div class="projbar-in"><div class="pn"><span>المشروع 4</span>مشروع أعمال تركيب الخيام الأوروبية المملوكة لنادي وتوريد وفك بنظام الإيجار خيام أوربية وبيوت شعر بموقع المهرجان</div><div class="pm"><div><div class="k">المقاول</div><div class="v">الشعاع للخيام</div></div><div><div class="k">بنود الحزمة</div><div class="v">38 بنداً في 4 أقسام</div></div></div></div></div>
+<nav class="nav"><div class="nav-in">
+<a href="./index.html"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span>النظرة العامة</span></a>
+<a href="./projects.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>المشاريع</span></a>
+<a href="./map.html" class="on"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>الخريطة</span></a>
+<a href="./project.html?p=4"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg><span>المشروع 4</span></a>
+</div></nav>
 
-  <div class="note2">
-    <b>كيف وُضعت المواقع:</b> مفتاح مخطط الموقع (58 منطقة) هو المرجع. كل بند سُمّي في نموذج العميل باسم يطابق منطقة في المفتاح وُضع على تلك المنطقة بثقة «مؤكد».
-    البنود التي لا يطابق اسمها أي منطقة وُضعت على أقرب منطقة يرجّحها القسم أو الوصف بثقة «تقريبي»، والبنود التي لا يدل اسمها على مكان تركت «غير محدد» بلا دبوس.
-    لا توجد إحداثيات مخترعة: <b>لم يُرصد أي بند بموقع من عند النظام بلا سند من المفتاح</b>.
-    <br><b>الصورة الفضائية:</b> معروضة كطبقة مرجعية بالنسخة المصححة الألوان التي أرسلها العميل (بدون المسحات الزرقاء والحمراء في النسخة الأولى)، لكن لا توجد نقاط ربط (إحداثيات) تربطها بمخطط الموقع، ولا تغطي الموقع كاملاً، لذلك لا تُعرض الدبابيس عليها.
-    <br><b>البيانات المالية:</b> الكميات والأسعار من نموذج العميل كما هي، ولم تُعد حسب الكميات.
-  </div>
-
-  <div class="foot">لوحة متابعة أعمال مهرجان الملك عبدالعزيز للإبل · خريطة بنود المشروع 4</div>
+<div class="page">
+<div class="pagehead"><div><h1>خريطة بنود المشروع 4</h1><div class="sub">38 بنداً على مخطط الموقع الذي أرسله العميل، مع درجة ثقة لكل موقع: 23 موقعاً مؤكداً و13 تقريبياً وبندان بلا موقع محدد. اضغط أي دبوس أو أي بند في القائمة.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="./project.html?p=4"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg>لوحة المشروع</a><a class="btn" href="./projects.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>فهرس المشاريع</a></div></div>
+<div id="mapHost"></div>
+<div class="grid3" style="margin-top:14px"><div class="note"><b>كيف وُضعت المواقع:</b> مفتاح مخطط الموقع (58 منطقة) هو المرجع. البند الذي يطابق اسمه منطقة في المفتاح وُضع عليها بثقة «مؤكد»، وما لا يطابق وُضع على أقرب منطقة يرجّحها القسم أو الوصف بثقة «تقريبي»، وما لا يدل اسمه على مكان تُرك بلا دبوس. لم يُرصد أي بند بموقع من عند النظام بلا سند من المفتاح.</div><div class="note"><b>الصورة الفضائية:</b> معروضة كطبقة مرجعية بالنسخة المصححة الألوان التي أرسلها العميل، لكن لا توجد نقاط ربط تربطها بالمخطط ولا تغطي الموقع كاملاً، لذلك لا تُعرض الدبابيس عليها. لو أرسل العميل ثلاث نقاط مرجعية («هذا المبنى هو كذا») يمكن رصد الدبابيس على الصورة.</div><div class="note"><b>البيانات المالية:</b> الكميات والأسعار من نموذج العميل كما هي، ولم تُعد حسب الكميات. الموقع والثقة معلومة منفصلة عن السعر، ولا يغيّر أي منهما الآخر.</div></div>
+<div class="foot">مهرجان الملك عبدالعزيز للإبل · الخريطة · كل الأرقام من ملفات العميل، وما لم يصل معلَّم بأنه بانتظار بيانات العميل.<br>لا تُعرض أي أرقام أو مواقع أو حالات مُقدَّرة من عند النظام.</div>
 </div>
-<script>
-const IMG = { plan:{w:1985,h:3575}, sat:{w:1200,h:675} };
-let layer = 'plan';
-let s=1, tx=0, ty=0;
-let DATA = null, ITEMS = [], selected = null, filter='all', query='';
-const vp = document.getElementById('vp'), stage = document.getElementById('stage');
-const planImg = document.getElementById('planImg'), satImg = document.getElementById('satImg'), pinLayer = document.getElementById('pinLayer');
-const popup = document.getElementById('popup'), listEl = document.getElementById('list');
-const CONF = { confirmed:'مؤكد', approx:'تقريبي', unknown:'غير محدد' };
-
-function dims(){ return IMG[layer]; }
-function applyTransform(){
-  stage.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
-  stage.style.setProperty('--k',(1/s).toFixed(4));
-  vp.classList.toggle('zoomed', s > (layer==='plan'?0.5:0.6));
-}
-function fitContain(){ const d=dims(), vw=vp.clientWidth, vh=vp.clientHeight;
-  s=Math.min(vw/d.w, vh/d.h)*0.98; tx=(vw-d.w*s)/2; ty=(vh-d.h*s)/2; applyTransform(); }
-function fitCover(){ const d=dims(), vw=vp.clientWidth, vh=vp.clientHeight;
-  s=Math.max(vw/d.w, vh/d.h); tx=(vw-d.w*s)/2; ty=(vh-d.h*s)/2; applyTransform(); }
-function fit(){ if(layer==='sat') fitCover(); else fitContain(); }
-function zoomAt(px,py,f){ const ns=Math.max(0.05,Math.min(9,s*f)); tx=px-(px-tx)*(ns/s); ty=py-(py-ty)*(ns/s); s=ns; applyTransform(); }
-function centerZoom(f){ zoomAt(vp.clientWidth/2, vp.clientHeight/2, f); }
-
-const pts=new Map(); let startDist=0,startScale=1,startMid=null,startTx=0,startTy=0,moved=0,downAt=0,tapStart=null;
-vp.addEventListener('pointerdown', e=>{
-  vp.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1){ moved=0; downAt=Date.now(); tapStart={x:e.clientX,y:e.clientY}; startTx=tx; startTy=ty; vp.classList.add('grabbing'); }
-  else if(pts.size===2){ const [a,b]=[...pts.values()]; startDist=Math.hypot(a.x-b.x,a.y-b.y); startScale=s;
-    startMid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}; startTx=tx; startTy=ty; }
-});
-vp.addEventListener('pointermove', e=>{
-  if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1){ const dx=e.clientX-tapStart.x, dy=e.clientY-tapStart.y; moved=Math.max(moved,Math.hypot(dx,dy));
-    tx=startTx+dx; ty=startTy+dy; applyTransform(); }
-  else if(pts.size===2){ const [a,b]=[...pts.values()]; const dist=Math.hypot(a.x-b.x,a.y-b.y);
-    const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}; const rect=vp.getBoundingClientRect();
-    const ns=Math.max(0.05,Math.min(9,startScale*(dist/startDist))); const k=ns/startScale;
-    tx=(mid.x-rect.left)-((startMid.x-rect.left)-startTx)*k; ty=(mid.y-rect.top)-((startMid.y-rect.top)-startTy)*k;
-    s=ns; moved=99; applyTransform(); }
-});
-function endPointer(e){ if(!pts.has(e.pointerId)) return; const wasSingle=pts.size===1; pts.delete(e.pointerId);
-  if(pts.size===0){ vp.classList.remove('grabbing'); if(wasSingle&&moved<9&&Date.now()-downAt<700){ popup.className='popup'; } } }
-vp.addEventListener('pointerup', endPointer);
-vp.addEventListener('pointercancel', e=>{ pts.delete(e.pointerId); vp.classList.remove('grabbing'); });
-vp.addEventListener('wheel', e=>{ e.preventDefault(); const r=vp.getBoundingClientRect(); zoomAt(e.clientX-r.left,e.clientY-r.top, e.deltaY<0?1.12:0.89); }, {passive:false});
-vp.addEventListener('dblclick', e=>{ const r=vp.getBoundingClientRect(); zoomAt(e.clientX-r.left,e.clientY-r.top,1.6); });
-
-function setLayer(l){
-  layer=l;
-  const d=dims(); stage.style.width=d.w+'px'; stage.style.height=d.h+'px';
-  planImg.style.display = l==='plan'?'block':'none';
-  satImg.style.display = l==='sat'?'block':'none';
-  pinLayer.style.display = l==='plan'?'block':'none';
-  document.getElementById('chipSat').classList.toggle('show', l==='sat');
-  document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('on', b.dataset.layer===l));
-  fit(); drawPins();
-}
-function placed(it){ return it.confidence!=='unknown' && it.x!=null; }
-function drawPins(){
-  pinLayer.innerHTML='';
-  if(layer!=='plan') return;
-  ITEMS.forEach(it=>{
-    if(!placed(it)) return;
-    const el=document.createElement('div');
-    el.className='pin '+(it.confidence==='confirmed'?'cf':'ap')+(selected===it.no?' sel':'');
-    el.style.left=(it.x*IMG.plan.w)+'px'; el.style.top=(it.y*IMG.plan.h)+'px';
-    el.innerHTML='<div class="dot">'+it.no+'</div><div class="lbl">'+CONF[it.confidence]+'</div>';
-    el.addEventListener('click', ev=>{ ev.stopPropagation(); selectItem(it.no); });
-    pinLayer.appendChild(el);
-  });
-}
-function renderList(){
-  const rows=ITEMS.filter(it=>{
-    if(query && !(it.name.includes(query)||String(it.no)===query)) return false;
-    if(filter!=='all' && it.confidence!==filter) return false;
-    return true;
-  });
-  listEl.innerHTML='';
-  if(!rows.length) listEl.innerHTML='<div class="empty">لا بنود مطابقة.</div>';
-  rows.forEach(it=>{
-    const el=document.createElement('div');
-    el.className='pitem'+(it.no===selected?' on':'');
-    el.innerHTML='<div class="pnum">'+it.no+'</div><div><div class="pname">'+it.name+'</div>'+
-      '<div class="pmeta"><span class="conf '+(it.confidence==='confirmed'?'c':it.confidence==='approx'?'a':'u')+'">'+CONF[it.confidence]+'</span>'+
-      (it.area?' · '+it.area:' · بلا موقع')+'</div></div>';
-    el.addEventListener('click', ()=>selectItem(it.no));
-    listEl.appendChild(el);
-  });
-  document.getElementById('listCount').textContent = rows.length+' من '+ITEMS.length;
-}
-function counts(){
-  const c={confirmed:0,approx:0,unknown:0}; ITEMS.forEach(i=>c[i.confidence]++);
-  document.getElementById('cC').textContent=c.confirmed;
-  document.getElementById('cA').textContent=c.approx;
-  document.getElementById('cU').textContent=c.unknown;
-}
-function selectItem(no){
-  selected=no; const it=ITEMS.find(x=>x.no===no); renderList(); drawPins();
-  if(layer!=='plan') setLayer('plan');
-  if(placed(it)){
-    s=Math.max(s, Math.min(0.85, vp.clientWidth/(IMG.plan.w*2.4)));
-    tx=vp.clientWidth/2 - it.x*IMG.plan.w*s; ty=vp.clientHeight/2 - it.y*IMG.plan.h*s; applyTransform();
-  }
-  popup.className='popup show';
-  popup.innerHTML='<div class="nm">'+it.no+' · '+it.name+'</div>'+
-    '<div class="mt">'+it.section+'</div>'+
-    '<div class="grid"><div><span>الكمية:</span> '+it.qty+' '+it.unit+'</div><div><span>السعر:</span> '+it.price.toLocaleString('en-US')+' ر.س</div>'+
-    '<div><span>الموقع:</span> '+(it.area?it.area:'غير محدد')+'</div><div><span>درجة الثقة:</span> '+CONF[it.confidence]+'</div></div>'+
-    '<div class="why">'+it.why+'</div>'+
-    '<a href="./item.html?p=4&i='+it.no+'">بطاقة البند الكاملة ←</a>';
-}
-function toast(){}
-document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.layer)));
-document.getElementById('zin').addEventListener('click',()=>centerZoom(1.4));
-document.getElementById('zout').addEventListener('click',()=>centerZoom(0.71));
-document.getElementById('zfit').addEventListener('click',fit);
-document.getElementById('q').addEventListener('input',e=>{ query=e.target.value.trim(); renderList(); });
-document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); filter=b.dataset.f; renderList();
-}));
-window.addEventListener('resize', ()=>fit());
-
-fetch('pins4.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  DATA=j; ITEMS=Object.values(j.items).sort((a,b)=>a.no-b.no);
-  counts(); renderList(); setLayer('plan');
-}).catch(e=>{ listEl.innerHTML='<div class="empty">تعذر تحميل بيانات المواقع.</div>'; });
-</script>
-</body>
-</html>
+<script src="map.js"></script>
+<script>FestivalMap.mount(document.getElementById("mapHost"),{panel:true, layers:true, deepLink:true, height:"min(78vh,860px)"});</script>
+</body></html>
